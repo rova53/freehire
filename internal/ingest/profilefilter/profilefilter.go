@@ -11,11 +11,15 @@
 //	INGEST_KEEP_REMOTE_REGIONS comma-separated region slugs a REMOTE job may be open to
 //	                           ("eu", "global"); a remote job naming no country and no region is
 //	                           kept too, since it states no restriction
+//	INGEST_KEEP_EXCLUDE_KEYWORDS  comma-separated terms that REJECT a posting when found in its
+//	                           title, matched like INGEST_KEEP_KEYWORDS ("stage", "alternance")
+//	INGEST_KEEP_EXCLUDE_SENIORITY comma-separated derived seniority slugs that reject a posting
+//	                           ("intern", "junior"); a posting with no derived seniority is kept
 //
 // A posting is kept when it matches the role (a title keyword OR a skill — either list may be
 // empty, but not both, for the role check to apply) AND the place (one of the countries, or remote
-// and open to one of the remote regions or one of the countries). A dimension with no setting is
-// not checked.
+// and open to one of the remote regions or one of the countries) AND no exclusion. A dimension with
+// no setting is not checked.
 //
 // The filter runs on the normalized posting, after the deterministic facets (countries, regions,
 // work mode, skills) are derived, so it judges the same facts search filters on.
@@ -31,10 +35,12 @@ import (
 
 // Filter is one profile. The zero value keeps everything; build it with FromEnv.
 type Filter struct {
-	title         *regexp.Regexp
-	skills        []string
-	countries     []string
-	remoteRegions []string
+	title           *regexp.Regexp
+	skills          []string
+	countries       []string
+	remoteRegions   []string
+	excludeTitle    *regexp.Regexp
+	excludeSeniority []string
 }
 
 // FromEnv reads the INGEST_KEEP_* settings through getenv. It returns nil when none is set: the
@@ -45,8 +51,11 @@ func FromEnv(getenv func(string) string) *Filter {
 		skills:        list(getenv("INGEST_KEEP_SKILLS")),
 		countries:     list(getenv("INGEST_KEEP_COUNTRIES")),
 		remoteRegions: list(getenv("INGEST_KEEP_REMOTE_REGIONS")),
+		excludeTitle:     titlePattern(list(getenv("INGEST_KEEP_EXCLUDE_KEYWORDS"))),
+		excludeSeniority: list(getenv("INGEST_KEEP_EXCLUDE_SENIORITY")),
 	}
-	if f.title == nil && len(f.skills) == 0 && len(f.countries) == 0 && len(f.remoteRegions) == 0 {
+	if f.title == nil && len(f.skills) == 0 && len(f.countries) == 0 && len(f.remoteRegions) == 0 &&
+		f.excludeTitle == nil && len(f.excludeSeniority) == 0 {
 		return nil
 	}
 	return f
@@ -57,7 +66,14 @@ func (f *Filter) Keep(j job.Fields) bool {
 	if f == nil {
 		return true
 	}
-	return f.roleMatches(j) && f.placeMatches(j)
+	return !f.excluded(j) && f.roleMatches(j) && f.placeMatches(j)
+}
+
+func (f *Filter) excluded(j job.Fields) bool {
+	if f.excludeTitle != nil && f.excludeTitle.MatchString(j.Title) {
+		return true
+	}
+	return j.Seniority != "" && slices.Contains(f.excludeSeniority, strings.ToLower(j.Seniority))
 }
 
 // String describes the active profile for the run log.
@@ -65,14 +81,18 @@ func (f *Filter) String() string {
 	if f == nil {
 		return "off"
 	}
-	title := ""
-	if f.title != nil {
-		title = f.title.String()
+	pattern := func(re *regexp.Regexp) string {
+		if re == nil {
+			return ""
+		}
+		return re.String()
 	}
-	return "title=" + title +
+	return "title=" + pattern(f.title) +
 		" skills=" + strings.Join(f.skills, ",") +
 		" countries=" + strings.Join(f.countries, ",") +
-		" remote_regions=" + strings.Join(f.remoteRegions, ",")
+		" remote_regions=" + strings.Join(f.remoteRegions, ",") +
+		" exclude_title=" + pattern(f.excludeTitle) +
+		" exclude_seniority=" + strings.Join(f.excludeSeniority, ",")
 }
 
 func (f *Filter) roleMatches(j job.Fields) bool {

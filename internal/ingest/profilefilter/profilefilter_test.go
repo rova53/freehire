@@ -61,6 +61,37 @@ func TestKeep(t *testing.T) {
 	}
 }
 
+func TestExclusions(t *testing.T) {
+	f := FromEnv(env(map[string]string{
+		"INGEST_KEEP_KEYWORDS":          ".net,c#",
+		"INGEST_KEEP_COUNTRIES":         "fr",
+		"INGEST_KEEP_EXCLUDE_KEYWORDS":  "stage, alternance, junior",
+		"INGEST_KEEP_EXCLUDE_SENIORITY": "intern,junior",
+	}))
+	cases := []struct {
+		name string
+		j    job.Fields
+		want bool
+	}{
+		{"senior kept", job.Fields{Title: "Tech Lead .NET", Seniority: "lead", Countries: []string{"fr"}}, true},
+		{"no seniority kept", job.Fields{Title: "Développeur .NET", Countries: []string{"fr"}}, true},
+		{"stage in title", job.Fields{Title: "Stage : Développeur C#/.NET", Countries: []string{"fr"}}, false},
+		{"alternance in title", job.Fields{Title: "Alternance - Développeur .NET", Countries: []string{"fr"}}, false},
+		{"junior in title", job.Fields{Title: "Développeur .NET Junior", Countries: []string{"fr"}}, false},
+		{"intern seniority", job.Fields{Title: "Développeur .NET", Seniority: "intern", Countries: []string{"fr"}}, false},
+		{"seniority case-insensitive", job.Fields{Title: "C# Developer", Seniority: "Junior", Countries: []string{"fr"}}, false},
+		{"backstage is not stage", job.Fields{Title: ".NET Developer, Backstage platform", Countries: []string{"fr"}}, true},
+	}
+	for _, c := range cases {
+		if got := f.Keep(c.j); got != c.want {
+			t.Errorf("%s: Keep = %t, want %t", c.name, got, c.want)
+		}
+	}
+	if only := FromEnv(env(map[string]string{"INGEST_KEEP_EXCLUDE_SENIORITY": "intern"})); only == nil {
+		t.Error("an exclusion alone must turn the filter on")
+	}
+}
+
 func TestDimensionsAreIndependent(t *testing.T) {
 	roleOnly := FromEnv(env(map[string]string{"INGEST_KEEP_KEYWORDS": "c#"}))
 	if !roleOnly.Keep(job.Fields{Title: "C# Developer", Countries: []string{"us"}}) {

@@ -163,6 +163,8 @@ services:
       INGEST_KEEP_SKILLS: "${INGEST_KEEP_SKILLS:-}"
       INGEST_KEEP_COUNTRIES: "${INGEST_KEEP_COUNTRIES:-}"
       INGEST_KEEP_REMOTE_REGIONS: "${INGEST_KEEP_REMOTE_REGIONS:-}"
+      INGEST_KEEP_EXCLUDE_KEYWORDS: "${INGEST_KEEP_EXCLUDE_KEYWORDS:-}"
+      INGEST_KEEP_EXCLUDE_SENIORITY: "${INGEST_KEEP_EXCLUDE_SENIORITY:-}"
       # OAuth sign-in is optional: a provider with empty credentials is simply
       # disabled (no button in the SPA, its routes 404). Set the values in .env.
       OAUTH_GOOGLE_CLIENT_ID: "${OAUTH_GOOGLE_CLIENT_ID:-}"
