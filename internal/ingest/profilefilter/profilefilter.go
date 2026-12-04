@@ -35,11 +35,11 @@ import (
 
 // Filter is one profile. The zero value keeps everything; build it with FromEnv.
 type Filter struct {
-	title           *regexp.Regexp
-	skills          []string
-	countries       []string
-	remoteRegions   []string
-	excludeTitle    *regexp.Regexp
+	title            *regexp.Regexp
+	skills           []string
+	countries        []string
+	remoteRegions    []string
+	excludeTitle     *regexp.Regexp
 	excludeSeniority []string
 }
 
@@ -47,10 +47,10 @@ type Filter struct {
 // caller treats a nil *Filter as "keep everything" without a branch of its own.
 func FromEnv(getenv func(string) string) *Filter {
 	f := &Filter{
-		title:         titlePattern(list(getenv("INGEST_KEEP_KEYWORDS"))),
-		skills:        list(getenv("INGEST_KEEP_SKILLS")),
-		countries:     list(getenv("INGEST_KEEP_COUNTRIES")),
-		remoteRegions: list(getenv("INGEST_KEEP_REMOTE_REGIONS")),
+		title:            titlePattern(list(getenv("INGEST_KEEP_KEYWORDS"))),
+		skills:           list(getenv("INGEST_KEEP_SKILLS")),
+		countries:        list(getenv("INGEST_KEEP_COUNTRIES")),
+		remoteRegions:    list(getenv("INGEST_KEEP_REMOTE_REGIONS")),
 		excludeTitle:     titlePattern(list(getenv("INGEST_KEEP_EXCLUDE_KEYWORDS"))),
 		excludeSeniority: list(getenv("INGEST_KEEP_EXCLUDE_SENIORITY")),
 	}
