@@ -2,11 +2,15 @@ package emailnotify
 
 import (
 	"bytes"
+	"crypto/rand"
 	"encoding/base64"
+	"encoding/hex"
 	"fmt"
 	"mime"
 	"mime/multipart"
+	"net/mail"
 	"net/textproto"
+	"strings"
 	"time"
 )
 
@@ -40,6 +44,9 @@ func buildRawMessage(m Message) ([]byte, error) {
 		"To: " + m.To,
 		"Subject: " + mime.QEncoding.Encode("utf-8", m.Subject),
 		"Date: " + time.Now().Format(time.RFC1123Z),
+		// SES stamps its own; an SMTP relay sends these bytes as they are, and Free's
+		// outbound filter rejects mail for another domain without one as spam.
+		"Message-ID: " + newMessageID(m.From),
 		"MIME-Version: 1.0",
 		"Content-Type: multipart/mixed; boundary=" + mixed.Boundary(),
 	}
@@ -68,6 +75,20 @@ func buildRawMessage(m Message) ([]byte, error) {
 		return nil, fmt.Errorf("emailnotify: closing the message: %w", err)
 	}
 	return buf.Bytes(), nil
+}
+
+// newMessageID returns a unique RFC 5322 Message-ID on the sender's domain, or on
+// "localhost" when From does not parse, so the header is never left out.
+func newMessageID(from string) string {
+	domain := "localhost"
+	if a, err := mail.ParseAddress(from); err == nil {
+		if at := strings.LastIndexByte(a.Address, '@'); at >= 0 && at < len(a.Address)-1 {
+			domain = a.Address[at+1:]
+		}
+	}
+	b := make([]byte, 16)
+	_, _ = rand.Read(b) // crypto/rand.Read never fails on supported platforms
+	return "<" + hex.EncodeToString(b) + "@" + domain + ">"
 }
 
 // writeAlternativeBody writes the text-or-HTML choice as one part of the mixed message.
