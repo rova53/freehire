@@ -9,17 +9,31 @@ package outboundurl
 
 import (
 	"net/url"
+	"os"
 	"slices"
 	"strings"
 )
 
-// utmSource is the utm_source value stamped on every outbound link: the canonical
-// brand domain.
-const utmSource = "freehire.me"
+// defaultOrigin is the canonical brand site, used when PUBLIC_ORIGIN is unset.
+const defaultOrigin = "https://freehire.me"
 
-// origin is the public site the redirect lives on. Fixed like utmSource: the brand domain, not a
-// per-deployment setting, because the link is handed to third parties (mail, agents, other sites).
-const origin = "https://freehire.me"
+// origin is the public site the redirect lives on, and utmSource the utm_source value stamped on
+// every outbound link (origin's host). Both are read once from PUBLIC_ORIGIN at startup so a
+// self-hosted deployment hands out links to its own redirect; unset, they stay the brand domain.
+// The link is handed to third parties (mail, agents, other sites), so a deployment must set it
+// before it serves any traffic and keep it stable.
+var origin, utmSource = resolveOrigin(os.Getenv("PUBLIC_ORIGIN"))
+
+// resolveOrigin reduces raw to scheme://host and returns it with its hostname. An empty value, or
+// one without an http(s) scheme and a host, falls back to defaultOrigin: a malformed setting must
+// not produce broken links on every surface.
+func resolveOrigin(raw string) (string, string) {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	if raw == "" || err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
+		u, _ = url.Parse(defaultOrigin)
+	}
+	return u.Scheme + "://" + u.Host, u.Hostname()
+}
 
 // goPath is the redirect route, mounted on the API (internal/api/handler/go_redirect.go).
 const goPath = "/api/v1/go/"
@@ -72,7 +86,7 @@ func TagFor(source, raw string) string {
 	return Tag(raw)
 }
 
-// Tag returns raw with utm_source=freehire.me appended, after removing any utm_source
+// Tag returns raw with utm_source=<origin host> appended (freehire.me by default), after removing any utm_source
 // the source published. Every other byte of the query is kept as the source wrote it:
 // re-encoding through url.Values reorders parameters and escapes characters a source
 // may read raw (ESS opens "?idp=3419120/" but shows an empty page for "?idp=3419120%2F").
