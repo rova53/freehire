@@ -202,6 +202,35 @@ func TestAMessageWithNoAttachmentsIsStillValid(t *testing.T) {
 	}
 }
 
+// The SMTP transport sends these bytes unchanged, and a relay may reject a message with no
+// Message-ID as spam: each message carries its own, on the sender's domain.
+func TestRawMessageCarriesAUniqueMessageID(t *testing.T) {
+	ids := map[string]bool{}
+	for range 2 {
+		raw, err := buildRawMessage(Message{
+			From: "Freehire <noreply@mail.example.test>", To: "b@example.test", Subject: "s", Text: "t",
+		})
+		if err != nil {
+			t.Fatalf("buildRawMessage: %v", err)
+		}
+		msg, err := mail.ReadMessage(strings.NewReader(string(raw)))
+		if err != nil {
+			t.Fatalf("the message does not parse: %v", err)
+		}
+		id := msg.Header.Get("Message-ID")
+		if !strings.HasPrefix(id, "<") || !strings.HasSuffix(id, "@mail.example.test>") {
+			t.Fatalf("Message-ID = %q, want <…@mail.example.test>", id)
+		}
+		ids[id] = true
+	}
+	if len(ids) != 2 {
+		t.Error("two messages got the same Message-ID")
+	}
+	if got := newMessageID("not an address"); !strings.HasSuffix(got, "@localhost>") {
+		t.Errorf("newMessageID(unparseable) = %q, want a localhost id", got)
+	}
+}
+
 // The SMTP transport sends these raw bytes: a text-only mail must not carry an empty HTML part.
 func TestRawTextOnlyMailHasNoHTMLPart(t *testing.T) {
 	raw, err := buildRawMessage(Message{From: "a@example.test", To: "b@example.test", Subject: "s", Text: "Body"})
