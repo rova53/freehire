@@ -86,6 +86,7 @@ func (r Runner) writeBoard(ctx context.Context, e sources.CompanyEntry, raw []so
 
 		for _, t := range tallies {
 			merged.st.Ingested += t.st.Ingested
+			merged.st.Filtered += t.st.Filtered
 			merged.st.Skipped += t.st.Skipped
 			merged.st.Discovered += t.st.Discovered
 			merged.st.Unreadable += t.st.Unreadable
@@ -210,6 +211,10 @@ func (r Runner) saveOne(ctx context.Context, e sources.CompanyEntry, j sources.J
 		if t.firstErr == nil {
 			t.firstErr = err
 		}
+		return
+	}
+	if r.Keep != nil && !r.Keep(dj.Fields()) {
+		t.st.Filtered++
 		return
 	}
 	if err := r.save(ctx, dj, j.ApplyForm); err != nil {

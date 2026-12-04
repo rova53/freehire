@@ -20,7 +20,7 @@ import (
 // failing boards among thousands are not that and must not turn a clean crawl into exit 1;
 // those are board_health's to report.
 func crawlReachedNothing(total pipeline.Stats) bool {
-	return total.Ingested == 0 && total.Refreshed == 0 && (total.Failed > 0 || total.Skipped > 0)
+	return total.Ingested+total.Filtered == 0 && total.Refreshed == 0 && (total.Failed > 0 || total.Skipped > 0)
 }
 
 // sweep runs the post-crawl stale-job closes for every provider in runStats and returns how many

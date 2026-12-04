@@ -25,6 +25,7 @@ import (
 	"github.com/strelov1/freehire/internal/ai/enrich"
 	"github.com/strelov1/freehire/internal/ingest/boardcatalog"
 	"github.com/strelov1/freehire/internal/ingest/pipeline"
+	"github.com/strelov1/freehire/internal/ingest/profilefilter"
 	"github.com/strelov1/freehire/internal/ingest/sources"
 	sweeppolicy "github.com/strelov1/freehire/internal/ingest/sweep"
 	"github.com/strelov1/freehire/internal/platform/db"
@@ -190,6 +191,12 @@ func run() int {
 		RecentWindow: recentWindow,
 		WriteReserve: budget.writeReserve(),
 	}
+	// A personal deployment can keep only the postings matching one profile (INGEST_KEEP_*);
+	// unset, every posting is stored as before.
+	if keep := profilefilter.FromEnv(os.Getenv); keep != nil {
+		log.Printf("ingest: profile filter on: %s", keep)
+		runner.Keep = keep.Keep
+	}
 
 	crawlCtx, cancelCrawl := budget.crawlContext(ctx, started)
 	if reconcileLinkedIn {
@@ -217,8 +224,8 @@ func run() int {
 	}
 
 	total := runStats.Total()
-	log.Printf("ingest done: provider=%s providers=%d ingested=%d failed=%d skipped=%d unreadable=%d interrupted=%d cooled=%d quiet=%d recent_unsupported=%d truncated=%t outbound_discoveries=%d",
-		strconv.Quote(provider), len(runStats), total.Ingested, total.Failed, total.Skipped, total.Unreadable, total.Interrupted, total.Cooled, total.Quiet, total.RecentUnsupported, truncated, total.Discovered)
+	log.Printf("ingest done: provider=%s providers=%d ingested=%d filtered=%d failed=%d skipped=%d unreadable=%d interrupted=%d cooled=%d quiet=%d recent_unsupported=%d truncated=%t outbound_discoveries=%d",
+		strconv.Quote(provider), len(runStats), total.Ingested, total.Filtered, total.Failed, total.Skipped, total.Unreadable, total.Interrupted, total.Cooled, total.Quiet, total.RecentUnsupported, truncated, total.Discovered)
 
 	// A provider at 0% never took the cheap write: a hashed field churns between crawls,
 	// costing a full row rewrite and an index push every pass.

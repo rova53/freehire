@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/strelov1/freehire/internal/ingest/sources"
+	"github.com/strelov1/freehire/internal/job/job"
 	"github.com/strelov1/freehire/internal/platform/worker"
 )
 
@@ -42,6 +43,12 @@ type Runner struct {
 	// postings, saved none on the ended context, and the next run started it from zero again.
 	// No effect on a context without a deadline.
 	WriteReserve time.Duration
+	// Keep, when set, is asked about every normalized posting before it is saved; a posting it
+	// rejects is not written and is counted in Stats.Filtered (see internal/ingest/profilefilter).
+	// A rejected posting was still listed and read, so it counts as crawl evidence like a saved
+	// one: its stored row, if any, is left unrefreshed and the stale sweep retires it. Nil keeps
+	// every posting.
+	Keep func(job.Fields) bool
 }
 
 func (r Runner) recent() bool { return r.RecentWindow > 0 }
