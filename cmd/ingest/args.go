@@ -99,7 +99,7 @@ func runExitCode(total pipeline.Stats, crawlErr error, sweepFailed int) int {
 	}
 	if crawlErr != nil {
 		budgetStop := errors.Is(crawlErr, context.DeadlineExceeded)
-		if !budgetStop || total.Ingested+total.Refreshed == 0 {
+		if !budgetStop || total.Ingested+total.Filtered+total.Refreshed == 0 {
 			failed++
 		}
 	}

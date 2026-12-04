@@ -86,6 +86,7 @@ func (r Runner) writeBoard(ctx context.Context, e sources.CompanyEntry, raw []so
 
 		for _, t := range tallies {
 			merged.st.Ingested += t.st.Ingested
+			merged.st.Filtered += t.st.Filtered
 			merged.st.Skipped += t.st.Skipped
 			merged.st.Discovered += t.st.Discovered
 			merged.st.Unreadable += t.st.Unreadable
@@ -132,6 +133,14 @@ func (r Runner) ingestOne(ctx context.Context, e sources.CompanyEntry, j sources
 	// re-fetch: refresh its liveness by identity instead of re-upserting content-less
 	// (which would wipe the description/facets hydrated when it was new).
 	if j.SeenRefresh {
+		if r.KeepListed != nil && j.Title != "" {
+			// A listing without a title cannot be judged and is refreshed as before; one that
+			// fails to normalize is left to the touch path's own handling.
+			if dj, err := normalizeJob(e, j, canon, false); err == nil && !r.KeepListed(dj.Fields()) {
+				t.st.Filtered++
+				return
+			}
+		}
 		slug, err := r.touch(ctx, e, j)
 		if err != nil {
 			t.st.Skipped++
@@ -210,6 +219,10 @@ func (r Runner) saveOne(ctx context.Context, e sources.CompanyEntry, j sources.J
 		if t.firstErr == nil {
 			t.firstErr = err
 		}
+		return
+	}
+	if r.Keep != nil && !r.Keep(dj.Fields()) {
+		t.st.Filtered++
 		return
 	}
 	if err := r.save(ctx, dj, j.ApplyForm); err != nil {

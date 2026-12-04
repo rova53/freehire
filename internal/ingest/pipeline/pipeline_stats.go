@@ -7,6 +7,9 @@ package pipeline
 // every save fails (e.g. a DB schema drift) is not mistaken for a clean success.
 type Stats struct {
 	Ingested int
+	// Filtered counts postings read fine and deliberately not stored because Runner.Keep
+	// rejected them. Like Ingested, they prove the crawl reached the board's postings.
+	Filtered int
 	Failed   int
 	Skipped  int
 	Cooled   int
@@ -78,6 +81,7 @@ type Stats struct {
 // drift apart when a counter is added.
 func (s *Stats) add(o Stats) {
 	s.Ingested += o.Ingested
+	s.Filtered += o.Filtered
 	s.Failed += o.Failed
 	s.Skipped += o.Skipped
 	s.Cooled += o.Cooled
