@@ -92,6 +92,24 @@ func TestApplyURL(t *testing.T) {
 	}
 }
 
+func TestResolveOrigin(t *testing.T) {
+	cases := []struct{ raw, origin, host string }{
+		{"", "https://freehire.me", "freehire.me"},
+		{"https://jobs.example.com", "https://jobs.example.com", "jobs.example.com"},
+		{" https://jobs.example.com/some/path/ ", "https://jobs.example.com", "jobs.example.com"},
+		{"http://localhost:8090", "http://localhost:8090", "localhost"},
+		{"jobs.example.com", "https://freehire.me", "freehire.me"},
+		{"ftp://jobs.example.com", "https://freehire.me", "freehire.me"},
+		{"https://", "https://freehire.me", "freehire.me"},
+	}
+	for _, c := range cases {
+		gotOrigin, gotHost := resolveOrigin(c.raw)
+		if gotOrigin != c.origin || gotHost != c.host {
+			t.Errorf("resolveOrigin(%q) = (%q, %q), want (%q, %q)", c.raw, gotOrigin, gotHost, c.origin, c.host)
+		}
+	}
+}
+
 func TestTagForLeavesAPaidFeedURLUntouched(t *testing.T) {
 	const tracked = "https://tracking.example.com/v2/job?jx=abc&jz=def&utm_source=partner"
 	if got := TagFor("joveo", tracked); got != tracked {

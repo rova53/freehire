@@ -154,6 +154,9 @@ services:
       # OAuth callbacks redirect the browser back to this origin; it also
       # derives the per-provider callback URL registered at each provider.
       FRONTEND_ORIGIN: "${FRONTEND_ORIGIN:-http://localhost:5173}"
+      # Public site the outbound "apply" redirect links point at (internal/job/outboundurl).
+      # Unset keeps the brand domain, https://freehire.me; self-hosted deployments set their own.
+      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-}"
       # OAuth sign-in is optional: a provider with empty credentials is simply
       # disabled (no button in the SPA, its routes 404). Set the values in .env.
       OAUTH_GOOGLE_CLIENT_ID: "${OAUTH_GOOGLE_CLIENT_ID:-}"
