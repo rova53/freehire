@@ -92,6 +92,38 @@ func TestExclusions(t *testing.T) {
 	}
 }
 
+func TestKeepListed(t *testing.T) {
+	titleOnly := FromEnv(env(map[string]string{
+		"INGEST_KEEP_KEYWORDS":         ".net,c#",
+		"INGEST_KEEP_COUNTRIES":        "fr",
+		"INGEST_KEEP_EXCLUDE_KEYWORDS": "stage",
+	}))
+	if !titleOnly.KeepListed(job.Fields{Title: "Développeur .NET", Countries: []string{"fr"}}) {
+		t.Error("title-only: a matching listed posting must be kept")
+	}
+	if titleOnly.KeepListed(job.Fields{Title: "Développeur Java", Countries: []string{"fr"}}) {
+		t.Error("title-only: a non-matching title must be rejected without its body")
+	}
+	if titleOnly.KeepListed(job.Fields{Title: "Stage .NET", Countries: []string{"fr"}}) {
+		t.Error("an excluded title must be rejected")
+	}
+	if titleOnly.KeepListed(job.Fields{Title: "Développeur .NET", Countries: []string{"us"}}) {
+		t.Error("a place outside the profile must be rejected")
+	}
+	withSkills := FromEnv(env(map[string]string{
+		"INGEST_KEEP_KEYWORDS":  ".net",
+		"INGEST_KEEP_SKILLS":    "csharp",
+		"INGEST_KEEP_COUNTRIES": "fr",
+	}))
+	if !withSkills.KeepListed(job.Fields{Title: "Développeur back-end", Countries: []string{"fr"}}) {
+		t.Error("with skills configured, a listed posting that may match on a skill must be kept")
+	}
+	var off *Filter
+	if !off.KeepListed(job.Fields{Title: "Nurse"}) {
+		t.Error("a nil Filter must keep everything")
+	}
+}
+
 func TestDimensionsAreIndependent(t *testing.T) {
 	roleOnly := FromEnv(env(map[string]string{"INGEST_KEEP_KEYWORDS": "c#"}))
 	if !roleOnly.Keep(job.Fields{Title: "C# Developer", Countries: []string{"us"}}) {

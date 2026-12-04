@@ -69,6 +69,23 @@ func (f *Filter) Keep(j job.Fields) bool {
 	return !f.excluded(j) && f.roleMatches(j) && f.placeMatches(j)
 }
 
+// KeepListed is Keep for a posting known only from its listing — an already-stored posting a
+// hydrating adapter re-listed without re-reading its detail (sources.Job.SeenRefresh). Its title
+// and location are there but not its body, so the skills derived from the body are missing. It
+// rejects only what it can judge without them: an exclusion, a place outside the profile, or —
+// when the role is matched on the title alone — a title that does not match. A posting that could
+// still match on a skill is kept, the way it was before the filter existed. A nil Filter keeps
+// everything.
+func (f *Filter) KeepListed(j job.Fields) bool {
+	if f == nil {
+		return true
+	}
+	if f.excluded(j) || !f.placeMatches(j) {
+		return false
+	}
+	return len(f.skills) > 0 || f.roleMatches(j)
+}
+
 func (f *Filter) excluded(j job.Fields) bool {
 	if f.excludeTitle != nil && f.excludeTitle.MatchString(j.Title) {
 		return true

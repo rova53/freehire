@@ -196,6 +196,7 @@ func run() int {
 	if keep := profilefilter.FromEnv(os.Getenv); keep != nil {
 		log.Printf("ingest: profile filter on: %s", keep)
 		runner.Keep = keep.Keep
+		runner.KeepListed = keep.KeepListed
 	}
 
 	crawlCtx, cancelCrawl := budget.crawlContext(ctx, started)

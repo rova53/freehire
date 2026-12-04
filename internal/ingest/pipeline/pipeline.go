@@ -49,6 +49,11 @@ type Runner struct {
 	// one: its stored row, if any, is left unrefreshed and the stale sweep retires it. Nil keeps
 	// every posting.
 	Keep func(job.Fields) bool
+	// KeepListed is Keep for a re-listed posting the adapter did not re-read (SeenRefresh): it
+	// sees the listing's title and location but no body. A posting it rejects is not touched, so
+	// a row stored under an earlier, wider profile stops being refreshed and the sweep retires it.
+	// Nil touches every re-listed posting.
+	KeepListed func(job.Fields) bool
 }
 
 func (r Runner) recent() bool { return r.RecentWindow > 0 }

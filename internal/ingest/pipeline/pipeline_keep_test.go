@@ -55,6 +55,29 @@ func TestRunKeepAllRejectedStillQualifiesBoard(t *testing.T) {
 	}
 }
 
+// A re-listed posting the adapter did not re-read is only touched, never saved, so Keep never sees
+// it. Without KeepListed a row stored under an earlier, wider profile would be refreshed — and
+// reopened — on every crawl and never retired. KeepListed rejects it before the touch.
+func TestRunKeepListedSkipsTouchOfRejectedSeenPosting(t *testing.T) {
+	src := &fakeHydratingSource{provider: "justjoin", jobs: []sources.Job{
+		{ExternalID: "dotnet", Title: ".NET Developer", Company: "C", URL: "https://example.com/1"},
+		{ExternalID: "java", Title: "Java Developer", Company: "C", URL: "https://example.com/2"},
+	}}
+	store := &fakeStore{seenIDs: map[string]bool{":dotnet": true, ":java": true}}
+	r := Runner{Registry: registry(src), Store: store, Keep: notJava, KeepListed: notJava}
+
+	stats, err := r.Run(context.Background(), []sources.CompanyEntry{{Company: "C", Provider: "justjoin", Board: ""}})
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if len(store.touched) != 1 || store.touched[0] != [2]string{"justjoin", ":dotnet"} {
+		t.Fatalf("touched = %v, want only (justjoin, :dotnet)", store.touched)
+	}
+	if got := stats.Total().Filtered; got != 1 {
+		t.Fatalf("Filtered = %d, want 1", got)
+	}
+}
+
 func TestRunWithoutKeepSavesEverything(t *testing.T) {
 	src := fakeSource{provider: "greenhouse", jobs: []sources.Job{
 		{ExternalID: "1", Title: "Java Developer", Company: "Acme", URL: "https://example.com/1"},
