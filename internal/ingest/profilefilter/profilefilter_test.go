@@ -2,6 +2,7 @@ package profilefilter
 
 import (
 	"testing"
+	"time"
 
 	"github.com/strelov1/freehire/internal/job/job"
 )
@@ -135,5 +136,44 @@ func TestDimensionsAreIndependent(t *testing.T) {
 	}
 	if placeOnly.Keep(job.Fields{Title: "Nurse", Countries: []string{"us"}}) {
 		t.Error("place-only filter must still check place")
+	}
+}
+
+func TestMaxAge(t *testing.T) {
+	now := time.Date(2026, 12, 4, 12, 0, 0, 0, time.UTC)
+	at := func(d time.Duration) *time.Time { p := now.Add(-d); return &p }
+	f := FromEnv(env(map[string]string{"INGEST_KEEP_MAX_AGE": "7d"}))
+	if f == nil {
+		t.Fatal("INGEST_KEEP_MAX_AGE alone must turn the filter on")
+	}
+	f.now = func() time.Time { return now }
+	cases := []struct {
+		name string
+		j    job.Fields
+		want bool
+	}{
+		{"any role, posted today", job.Fields{Title: "Nurse", Countries: []string{"us"}, PostedAt: at(time.Hour)}, true},
+		{"posted six days ago", job.Fields{Title: "Nurse", PostedAt: at(6 * 24 * time.Hour)}, true},
+		{"posted eight days ago", job.Fields{Title: "Nurse", PostedAt: at(8 * 24 * time.Hour)}, false},
+		{"no publication date", job.Fields{Title: "Nurse"}, true},
+	}
+	for _, c := range cases {
+		if got := f.Keep(c.j); got != c.want {
+			t.Errorf("%s: Keep = %v, want %v", c.name, got, c.want)
+		}
+		if got := f.KeepListed(c.j); got != c.want {
+			t.Errorf("%s: KeepListed = %v, want %v", c.name, got, c.want)
+		}
+	}
+}
+
+func TestMaxAgeParsing(t *testing.T) {
+	for raw, want := range map[string]time.Duration{
+		"7d": 7 * 24 * time.Hour, "168h": 168 * time.Hour, " 2d ": 48 * time.Hour,
+		"": 0, "0d": 0, "-3d": 0, "week": 0, "7": 0,
+	} {
+		if got := age(raw); got != want {
+			t.Errorf("age(%q) = %v, want %v", raw, got, want)
+		}
 	}
 }

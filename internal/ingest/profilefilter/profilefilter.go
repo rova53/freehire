@@ -15,20 +15,26 @@
 //	                           title, matched like INGEST_KEEP_KEYWORDS ("stage", "alternance")
 //	INGEST_KEEP_EXCLUDE_SENIORITY comma-separated derived seniority slugs that reject a posting
 //	                           ("intern", "junior"); a posting with no derived seniority is kept
+//	INGEST_KEEP_MAX_AGE        rejects a posting published longer ago than this: days ("7d") or a
+//	                           Go duration ("168h"); a posting with no publication date is kept
 //
 // A posting is kept when it matches the role (a title keyword OR a skill — either list may be
 // empty, but not both, for the role check to apply) AND the place (one of the countries, or remote
 // and open to one of the remote regions or one of the countries) AND no exclusion. A dimension with
-// no setting is not checked.
+// no setting is not checked. INGEST_KEEP_MAX_AGE alone, with no role or place, keeps every recent
+// posting.
 //
 // The filter runs on the normalized posting, after the deterministic facets (countries, regions,
 // work mode, skills) are derived, so it judges the same facts search filters on.
 package profilefilter
 
 import (
+	"log"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/strelov1/freehire/internal/job/job"
 )
@@ -41,6 +47,8 @@ type Filter struct {
 	remoteRegions    []string
 	excludeTitle     *regexp.Regexp
 	excludeSeniority []string
+	maxAge           time.Duration
+	now              func() time.Time
 }
 
 // FromEnv reads the INGEST_KEEP_* settings through getenv. It returns nil when none is set: the
@@ -53,9 +61,11 @@ func FromEnv(getenv func(string) string) *Filter {
 		remoteRegions:    list(getenv("INGEST_KEEP_REMOTE_REGIONS")),
 		excludeTitle:     titlePattern(list(getenv("INGEST_KEEP_EXCLUDE_KEYWORDS"))),
 		excludeSeniority: list(getenv("INGEST_KEEP_EXCLUDE_SENIORITY")),
+		maxAge:           age(getenv("INGEST_KEEP_MAX_AGE")),
+		now:              time.Now,
 	}
 	if f.title == nil && len(f.skills) == 0 && len(f.countries) == 0 && len(f.remoteRegions) == 0 &&
-		f.excludeTitle == nil && len(f.excludeSeniority) == 0 {
+		f.excludeTitle == nil && len(f.excludeSeniority) == 0 && f.maxAge == 0 {
 		return nil
 	}
 	return f
@@ -90,6 +100,9 @@ func (f *Filter) excluded(j job.Fields) bool {
 	if f.excludeTitle != nil && f.excludeTitle.MatchString(j.Title) {
 		return true
 	}
+	if f.maxAge > 0 && j.PostedAt != nil && j.PostedAt.Before(f.now().Add(-f.maxAge)) {
+		return true
+	}
 	return j.Seniority != "" && slices.Contains(f.excludeSeniority, strings.ToLower(j.Seniority))
 }
 
@@ -109,7 +122,8 @@ func (f *Filter) String() string {
 		" countries=" + strings.Join(f.countries, ",") +
 		" remote_regions=" + strings.Join(f.remoteRegions, ",") +
 		" exclude_title=" + pattern(f.excludeTitle) +
-		" exclude_seniority=" + strings.Join(f.excludeSeniority, ",")
+		" exclude_seniority=" + strings.Join(f.excludeSeniority, ",") +
+		" max_age=" + f.maxAge.String()
 }
 
 func (f *Filter) roleMatches(j job.Fields) bool {
@@ -153,6 +167,24 @@ func titlePattern(terms []string) *regexp.Regexp {
 		quoted[i] = regexp.QuoteMeta(t)
 	}
 	return regexp.MustCompile(`(?i)(?:^|[^\p{L}\p{N}])(?:` + strings.Join(quoted, "|") + `)(?:$|[^\p{L}\p{N}])`)
+}
+
+// age parses INGEST_KEEP_MAX_AGE: whole days ("7d") or a Go duration ("168h"). Empty, zero or
+// unparsable is no age limit; an unparsable value is logged so a typo does not pass unnoticed.
+func age(raw string) time.Duration {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return 0
+	}
+	if days, ok := strings.CutSuffix(raw, "d"); ok {
+		if n, err := strconv.Atoi(days); err == nil && n > 0 {
+			return time.Duration(n) * 24 * time.Hour
+		}
+	} else if d, err := time.ParseDuration(raw); err == nil && d > 0 {
+		return d
+	}
+	log.Printf("profilefilter: ignoring INGEST_KEEP_MAX_AGE=%q: want days (7d) or a duration (168h)", raw)
+	return 0
 }
 
 // list splits a comma-separated setting into trimmed, lower-cased, non-empty items.
