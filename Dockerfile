@@ -56,9 +56,14 @@ RUN apt-get update \
  && pdftotext -v
 COPY --from=build /out/hire /out/ingest /out/enrich /out/reindex /out/tg-ingest /out/tg-extract /out/backfill-derive /out/liveness /out/notify /out/import-collections /out/recount-companies /out/migrate /out/auto-apply /out/auto-apply-orchestrate /app/
 # cmd/auto-apply drives the installed chromium through chromedp (internal/api/atsapply). Debian's
-# /usr/bin/chromium wrapper appends CHROMIUM_FLAGS: a non-root container has no usable Chrome
-# sandbox, and Docker's 64 MB /dev/shm is too small for a form render.
-ENV CHROMIUM_FLAGS="--no-sandbox --disable-dev-shm-usage"
+# /usr/bin/chromium wrapper resets CHROMIUM_FLAGS, then sources every file in /etc/chromium.d,
+# so the container's needs go there: a non-root container has no usable Chrome sandbox,
+# Docker's 64 MB /dev/shm is too small for a form render, and HOME (/app) is not writable.
+RUN printf '%s\n' \
+      '# Docker runtime: no usable sandbox (non-root), a small /dev/shm, a read-only HOME.' \
+      'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox --disable-dev-shm-usage"' \
+      'export XDG_CONFIG_HOME=/tmp/.chromium-config XDG_CACHE_HOME=/tmp/.chromium-cache' \
+      > /etc/chromium.d/zz-docker
 # The migration runner reads its *.sql files from the image (WORKDIR /app, default
 # -dir migrations), so /app/migrate works the same as `go run ./cmd/migrate` on the host.
 COPY --from=build /src/migrations /app/migrations
