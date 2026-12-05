@@ -20,7 +20,8 @@ RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/hire ./cmd/server
  && CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/ \
       ./cmd/ingest ./cmd/enrich ./cmd/reindex ./cmd/tg-ingest ./cmd/tg-extract \
       ./cmd/backfill-derive ./cmd/liveness ./cmd/notify ./cmd/import-collections \
-      ./cmd/recount-companies ./cmd/migrate
+      ./cmd/recount-companies ./cmd/migrate \
+      ./cmd/auto-apply ./cmd/auto-apply-orchestrate
 
 # --- typst stage: fetch the pinned, statically-linked typst binary used to render CV
 # PDFs (internal/cv). The musl build is fully static, so it runs on distroless/static;
@@ -48,12 +49,16 @@ FROM debian:trixie-slim
 WORKDIR /app
 # hadolint ignore=DL3008
 RUN apt-get update \
- && apt-get install -y --no-install-recommends poppler-utils ca-certificates \
+ && apt-get install -y --no-install-recommends poppler-utils ca-certificates chromium fonts-liberation \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --system --gid 65532 nonroot \
  && useradd --system --uid 65532 --gid nonroot --home-dir /app nonroot \
  && pdftotext -v
-COPY --from=build /out/hire /out/ingest /out/enrich /out/reindex /out/tg-ingest /out/tg-extract /out/backfill-derive /out/liveness /out/notify /out/import-collections /out/recount-companies /out/migrate /app/
+COPY --from=build /out/hire /out/ingest /out/enrich /out/reindex /out/tg-ingest /out/tg-extract /out/backfill-derive /out/liveness /out/notify /out/import-collections /out/recount-companies /out/migrate /out/auto-apply /out/auto-apply-orchestrate /app/
+# cmd/auto-apply drives the installed chromium through chromedp (internal/api/atsapply). Debian's
+# /usr/bin/chromium wrapper appends CHROMIUM_FLAGS: a non-root container has no usable Chrome
+# sandbox, and Docker's 64 MB /dev/shm is too small for a form render.
+ENV CHROMIUM_FLAGS="--no-sandbox --disable-dev-shm-usage"
 # The migration runner reads its *.sql files from the image (WORKDIR /app, default
 # -dir migrations), so /app/migrate works the same as `go run ./cmd/migrate` on the host.
 COPY --from=build /src/migrations /app/migrations
