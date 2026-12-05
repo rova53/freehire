@@ -1,23 +1,47 @@
 {
-  "$description": "Elevation/shadow scale. No shadow tokens existed before — shadows were inline Tailwind utilities.",
+  "$description": "Elevation — roockio uses hard, unblurred offset shadows in the ink colour (var(--foreground), so they flip with the theme). Cards stay flat: their hairline border carries the separation.",
   "shadow-sm": {
     "$type": "shadow",
-    "$value": { "x": 0, "y": 1, "blur": 2, "spread": 0, "color": "oklch(0 0 0 / 0.05)" },
-    "$description": "Subtle elevation — dropdowns, tooltips."
+    "$value": {
+      "x": 0,
+      "y": 0,
+      "blur": 0,
+      "spread": 0,
+      "color": "transparent"
+    },
+    "$description": "Flat: cards, dropdown triggers. The border carries it."
   },
   "shadow-md": {
     "$type": "shadow",
-    "$value": { "x": 0, "y": 2, "blur": 4, "spread": 0, "color": "oklch(0 0 0 / 0.1)" },
-    "$description": "Default elevation — cards, popovers."
+    "$value": {
+      "x": 3,
+      "y": 3,
+      "blur": 0,
+      "spread": 0,
+      "color": "var(--foreground)"
+    },
+    "$description": "Hard 3px offset — popovers, menus, tooltips."
   },
   "shadow-lg": {
     "$type": "shadow",
-    "$value": { "x": 0, "y": 4, "blur": 12, "spread": 0, "color": "oklch(0 0 0 / 0.15)" },
-    "$description": "High elevation — dialogs, modals."
+    "$value": {
+      "x": 6,
+      "y": 6,
+      "blur": 0,
+      "spread": 0,
+      "color": "var(--foreground)"
+    },
+    "$description": "Hard 6px offset — the CTA button, dialogs and modals (roockio's signature shadow)."
   },
   "shadow-xl": {
     "$type": "shadow",
-    "$value": { "x": 0, "y": 8, "blur": 24, "spread": 0, "color": "oklch(0 0 0 / 0.2)" },
-    "$description": "Maximum elevation — overlays, toasts."
+    "$value": {
+      "x": 8,
+      "y": 8,
+      "blur": 0,
+      "spread": 0,
+      "color": "var(--foreground)"
+    },
+    "$description": "Hard 8px offset — overlays and toasts."
   }
 }

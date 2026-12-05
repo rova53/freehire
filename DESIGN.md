@@ -1,29 +1,29 @@
 ---
 name: freehire
-description: A job search that reads like a calm, dense working tool — near-white canvas, black ink, one olive-green voice for the action that matters.
+description: A job search drawn like a technical sheet — drafting-paper canvas, ink hairlines, square corners, and one signal-orange voice for the action that matters (the roockio brand).
 colors:
-  background: "oklch(0.997 0.003 130)"
-  foreground: "oklch(0.13 0 0)"
-  card: "oklch(1 0 0)"
-  card-foreground: "oklch(0.13 0 0)"
-  popover: "oklch(1 0 0)"
-  popover-foreground: "oklch(0.13 0 0)"
-  primary: "oklch(0.13 0 0)"
-  primary-foreground: "oklch(1 0 0)"
-  secondary: "oklch(0.955 0 0)"
-  secondary-foreground: "oklch(0.13 0 0)"
-  muted: "oklch(0.955 0 0)"
-  muted-foreground: "oklch(0.43 0 0)"
-  accent: "oklch(0.93 0 0)"
-  accent-foreground: "oklch(0.13 0 0)"
-  border: "oklch(0.92 0 0)"
-  input: "oklch(0.66 0 0)"
-  ring: "#5b6f00"
-  brand: "#5b6f00"
-  brand-foreground: "#f3f6e2"
-  brand-strong: "#4c5c00"
-  brand-muted: "#e5eacd"
-  brand-ring: "#b2c248"
+  background: "#ece8dd"
+  foreground: "#14161b"
+  card: "#f5f2ea"
+  card-foreground: "#14161b"
+  popover: "#f5f2ea"
+  popover-foreground: "#14161b"
+  primary: "#14161b"
+  primary-foreground: "#f5f2ea"
+  secondary: "#e2ddcf"
+  secondary-foreground: "#14161b"
+  muted: "#e2ddcf"
+  muted-foreground: "#4a4c52"
+  accent: "#dad4c4"
+  accent-foreground: "#14161b"
+  border: "#c9c4b6"
+  input: "#7c796f"
+  ring: "#e8480f"
+  brand: "#e8480f"
+  brand-foreground: "#14161b"
+  brand-strong: "#a02805"
+  brand-muted: "#f7d8c8"
+  brand-ring: "#14161b"
   destructive: "oklch(0.577 0.245 27.325)"
   destructive-foreground: "oklch(0.985 0 0)"
   destructive-strong: "oklch(0.52 0.22 27.325)"
@@ -42,50 +42,50 @@ colors:
   chart-5: "#e87ba4"
 typography:
   display:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 700
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
+    fontSize: "3.75rem"
+    fontWeight: 400
     lineHeight: 1.25
   headline:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Instrument Serif, Times New Roman, Georgia, serif"
     fontSize: "1.5rem"
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.25
   section:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.25
   card-title:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.25
   body:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   body-sm:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "JetBrains Mono, ui-monospace, Cascadia Mono, Consolas, monospace"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.5
   mono:
-    fontFamily: "ui-monospace, SF Mono, SFMono-Regular, Menlo, Consolas, monospace"
+    fontFamily: "JetBrains Mono, ui-monospace, Cascadia Mono, Consolas, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  sm: "6px"
-  md: "8px"
-  lg: "10px"
-  xl: "14px"
+  sm: "0px"
+  md: "0px"
+  lg: "0px"
+  xl: "0px"
   full: "9999px"
 spacing:
   "1": "4px"
@@ -111,7 +111,7 @@ components:
   button-cta:
     backgroundColor: "{colors.brand}"
     textColor: "{colors.brand-foreground}"
-    typography: "{typography.body-sm}"
+    typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 24px"
     height: "44px"
@@ -194,51 +194,53 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Quiet Workbench"**
+**Creative North Star: "The Drafting Sheet"** — the roockio brand (https://www.roockio.io/).
 
-freehire is a tool people use for long sessions while job hunting: scanning hundreds of
-listings, tracking applications, filling in profiles. The interface stays out of the way.
-One near-white canvas, black ink, thin grey borders, and the system font stack for instant
-paint. Separation comes from spacing and hairlines, not from tinted panels or heavy shadow.
+freehire is drawn like a technical sheet from an architect's practice: warm drafting paper,
+ink hairlines, square corners, mono capitals for labels, and a condensed serif for the
+titles. It is still a tool people use for long sessions — scanning hundreds of listings,
+tracking applications — so the drawing stays behind the work: the grid lives in heroes, not
+behind lists, and body text is a plain grotesque.
 
-Colour is scarce and therefore meaningful. The neutral greys carry almost everything; the
-olive "oats" green (`brand`) marks the action that moves the user forward, and the status
+Colour is scarce and therefore meaningful. Paper and ink carry almost everything; roockio's
+signal orange (`brand`) marks the action that moves the user forward, rust (`brand-strong`)
+is its readable text tone and the italic accent of a display headline, and the status
 colours (`success`, `warning`, `destructive`) appear only when they carry a state.
 
 **Key Characteristics:**
-- Neutral, high-contrast, information-dense; light and dark themes with identical structure.
-- One brand voice: oats green, used for the primary action and small brand tints.
-- Flat surfaces with hairline borders; shadow only as a faint lift.
+- Paper and ink, high-contrast, information-dense; light and dark themes with identical structure.
+- One brand voice: signal orange for the primary action, rust for brand text and the headline accent.
+- Square corners, ink hairlines, hard unblurred offset shadows — no soft elevation.
+- Three faces, each with one job: serif titles, grotesque body, mono labels and figures.
 - Every value comes from a token; WCAG contrast is measured, not assumed.
 
 ## Colors
 
-A neutral grey scale with a single olive-green accent and a small, semantic status palette.
-Values are OKLCH except the brand family (hex). Each status colour comes as four roles:
-the **fill**, the **-foreground** text on that fill, the **-strong** tone for text and
+Warm paper neutrals, one orange accent with a rust text tone, and a small, semantic status
+palette. Values are hex except the status families (OKLCH). Each status colour comes as four
+roles: the **fill**, the **-foreground** text on that fill, the **-strong** tone for text and
 borders on the page, and the **-muted** soft tint behind `-strong` text.
 
 ### Primary
-- **Oats Green** (`brand`, #5b6f00): the fill of the primary and CTA buttons, the active-tab
-  marker, the focus ring (`ring`). Clears 3:1 on every light surface.
-- **Deep Oats** (`brand-strong`, #4c5c00): brand-coloured text and links where the fill would be
-  too light to read.
-- **Oat Milk** (`brand-muted`, #e5eacd): soft tint behind `brand-strong` text in brand badges
-  and chips.
-- **Pale Oats** (`brand-ring`, #b2c248): in light, an outline on brand surfaces only; too pale
-  for a focus ring on the page (1.9:1). In dark, `ring` and `brand-ring` share one value,
-  oklch(0.6 0.09 118), so the dark focus ring is this colour.
+- **Signal Orange** (`brand`, #e8480f): the fill of the primary and CTA buttons, the active-tab
+  marker, the focus ring (`ring`, 3.2:1 on the paper). Text on it is **ink** (4.6:1) — never
+  white, which measures 2.9:1.
+- **Rust** (`brand-strong`, #a02805): brand-coloured text and links, the italic second line of a
+  display headline, and the sheet numbers in the header nav. 6.1:1 on the paper.
+- **Orange Wash** (`brand-muted`, #f7d8c8): soft tint behind rust text in brand badges and chips.
+- **Ink Edge** (`brand-ring`, #14161b): the outline on brand surfaces — roockio's orange buttons
+  carry an ink border.
 
 ### Neutral
-- **Canvas** (`background`, oklch(0.997 0.003 130)): the single page fill, a hair warm.
-- **Paper** (`card`, `popover`, pure white): cards, popovers, the secondary button.
-- **Ink** (`foreground`, `primary`, oklch(0.13 0 0)): body text and the high-contrast neutral fill.
-- **Pencil** (`muted-foreground`, oklch(0.43 0 0)): captions, placeholders, section labels.
-- **Fog** (`secondary`, `muted`, oklch(0.955 0 0)) and **Mist** (`accent`, oklch(0.93 0 0)):
-  quiet fills and hover states.
-- **Hairline** (`border`, oklch(0.92 0 0)): dividers and container edges.
-- **Field Edge** (`input`, oklch(0.66 0 0)): input borders — dark enough (3.1:1) that an empty
-  field reads as a control (WCAG 1.4.11).
+- **Drafting Paper** (`background`, #ece8dd): the single page fill.
+- **Sheet** (`card`, `popover`, #f5f2ea): a lighter sheet of the same paper for cards and popovers.
+- **Ink** (`foreground`, `primary`, #14161b): body text and the high-contrast neutral fill.
+- **Graphite** (`muted-foreground`, #4a4c52): captions, placeholders, labels. 7.0:1 on the paper.
+- **Tracing** (`secondary`, `muted`, #e2ddcf) and **Smudge** (`accent`, #dad4c4): quiet fills and
+  hover states.
+- **Hairline** (`border`, #c9c4b6): dividers and container edges.
+- **Field Edge** (`input`, #7c796f): input borders — 3.6:1 on the paper, so an empty field reads
+  as a control (WCAG 1.4.11).
 
 ### Status
 - **Destructive** (oklch(0.577 0.245 27.325)) / **destructive-strong**: irreversible actions,
@@ -253,35 +255,54 @@ slots 3–5 fall under 3:1, so a chart that uses them also carries a legend and 
 figures.
 
 ### Dark theme
-`.dark` on `<html>` overrides only the colour tokens (`design-system/dist/tokens-dark.css`):
-background oklch(0.16 0.006 110), cards oklch(0.155 0 0), ink oklch(0.985 0 0), borders at
-`white / 8%`, and a calmer olive brand oklch(0.72 0.095 121) with dark ink on it.
+`.dark` on `<html>` overrides only the colour tokens (`design-system/dist/tokens-dark.css`): the
+sheet turns to ink — background #14161b, cards #1b1d23, text in paper #ece8dd, hairlines in paper
+at 12% — and the orange lifts to #ff6a2b (the orange roockio uses on dark) with ink text on it
+(6.3:1). Shadows are drawn in `var(--foreground)`, so on dark they become paper-coloured.
 
 ### Named Rules
-**The One Voice Rule.** Brand green is for the action that moves the user forward and for
-small brand tints. It is not decoration, not a section background, not a heading colour.
+**The One Voice Rule.** Signal orange is for the action that moves the user forward and for
+small brand tints. It is not decoration and not a section background. Rust is the one brand
+colour allowed in a heading, and only as the italic accent of a display headline.
+
+**The Ink-on-Orange Rule.** Text and icons on the orange fill are ink. White on orange fails
+contrast in light mode.
 
 **The Four Roles Rule.** Text on a status fill uses `-foreground`; status text on the page or
 on a tint uses `-strong`. Never put the fill colour itself on the page as text.
 
 ## Typography
 
-**Body Font:** the system UI stack (`ui-sans-serif, system-ui, -apple-system, …`)
-**Mono Font:** `ui-monospace, "SF Mono", Menlo, Consolas, monospace`
+**Display Font:** Instrument Serif (`font-display`), regular and italic only.
+**Body Font:** Hanken Grotesk (`font-sans`), variable.
+**Mono Font:** JetBrains Mono (`font-mono`), variable.
 
-**Character:** no web fonts; the platform's own sans paints instantly and feels native.
-Hierarchy comes from size and weight, never from a second display face.
+All three are self-hosted from `@fontsource` packages imported in `design-system/src/theme.css`
+— no third-party font host. Each declares `font-display: swap` and per-subset `unicode-range`,
+so the system stack paints first and only the subsets a page uses are fetched.
+
+**Character:** a condensed serif for titles gives the drawing its voice; the grotesque keeps
+long reading calm; mono capitals, widely tracked, are the labels of a technical sheet.
 
 ### Hierarchy
-- **Display** (700, 36px, 1.25): hero heading. Hero subheading is 30px.
-- **Headline** (700, 24px, 1.25): page headings.
-- **Section** (600, 20px, 1.25): section headings.
-- **Card title** (600, 18px, 1.25): card titles.
-- **Body** (400, 16px, 1.5): body text; 1.75 line-height for long-form reading (blog `prose`).
-- **Body small** (400, 14px, 1.5): secondary text, buttons, and input text from `sm` up.
-- **Label** (500, 12px): badges, chips, section labels, captions, fine print.
+- **Display** (Instrument Serif 400, 48px → 60px from `sm`, 1.0): the hero headline. Second line
+  in rust italic.
+- **Headline** (Instrument Serif 400, 24px+): page titles. Every `h1` is set in the display face
+  by the base layer in `app.css`, with `font-synthesis: none` so a leftover `font-bold` renders
+  the real weight instead of a fake bold.
+- **Section** (Hanken Grotesk 600, 20px, 1.25): section headings. Opt into the serif with
+  `font-display` where a section is a page-level statement.
+- **Card title** (Hanken Grotesk 600, 18px, 1.25): card titles.
+- **Body** (Hanken Grotesk 400, 16px, 1.5): body text; 1.75 line-height for long-form reading.
+- **Body small** (Hanken Grotesk 400, 14px, 1.5): secondary text, buttons, and input text from `sm` up.
+- **Label** (JetBrains Mono, 12px, uppercase, `tracking-widest`): section labels (`SectionLabel`),
+  eyebrows, the header nav, the CTA. The markup stays sentence case — `uppercase` is presentation.
+- **Figures** (JetBrains Mono, `tabular-nums`): counts and statistics.
 
 ### Named Rules
+**The One Job Rule.** Serif for titles, grotesque for reading, mono for labels and figures.
+Never serif for body, buttons or data; never mono for running text.
+
 **The 16px Field Rule.** Inputs are 16px below `sm` and 14px above it, set once in `app.css`.
 Mobile Safari zooms into any focused field under 16px.
 
@@ -294,16 +315,21 @@ the main responsive switch is at `sm`. Scrolling strips (tab bars, board columns
 horizontally with the scrollbar hidden. Bars pinned to the bottom edge use `pb-safe` /
 `pt-safe` to clear the home indicator and status bar.
 
+**The drafting grid.** Landing heroes opt into `dot-grid` (`app.css`): a major ink line every
+120px over a minor one every 24px, at 14% opacity, faded out by a radial mask so it frames the
+copy without crossing it. It is drawn in `var(--foreground)`, so it flips with the theme. It
+never sits behind lists or forms.
+
 ## Elevation & Depth
 
-Mostly flat. Depth comes from a hairline border on a white card over the off-white canvas;
-shadow is a faint lift, not a structural layer.
+Flat. Depth comes from an ink hairline and the lighter sheet of a card over the paper. Where
+something does rise, it casts roockio's hard, unblurred offset shadow in the ink colour.
 
 ### Shadow Vocabulary
-- **sm** (`0 1px 2px oklch(0 0 0 / 0.05)`): cards, the CTA button, dropdowns, tooltips.
-- **md** (`0 2px 4px oklch(0 0 0 / 0.1)`): popovers.
-- **lg** (`0 4px 12px oklch(0 0 0 / 0.15)`): dialogs and modals.
-- **xl** (`0 8px 24px oklch(0 0 0 / 0.2)`): overlays and toasts.
+- **sm** (none): cards, dropdown triggers. The border carries it.
+- **md** (`3px 3px 0 var(--foreground)`): popovers, menus, tooltips.
+- **lg** (`6px 6px 0 var(--foreground)`): the CTA button, the hero search box, dialogs.
+- **xl** (`8px 8px 0 var(--foreground)`): overlays and toasts.
 
 Stacking uses the z-index tokens: dropdown 1000, sticky 1100, modal 1200, popover 1300,
 toast 1400. Motion: 150ms for hover and focus, 250ms for colour and opacity, 400ms for a dialog
@@ -311,47 +337,50 @@ or panel opening; `ease-in-out` by default.
 
 ## Shapes
 
-Soft, small radii derived from a 10px base: 6px for small inputs, 8px for buttons and badges,
-10px for cards, dialogs, inputs and alerts, 14px for large containers. Chips and avatar dots
-are fully round. Borders are always 1px hairlines; the one 2px stroke is the active-tab
-underline.
+Square. Every radius token is 0, and `theme.css` maps Tailwind's unnamed steps (`rounded-xs`,
+`rounded-2xl` … `rounded-4xl`) to the same base, so a stray soft corner squares off too.
+`rounded-full` is the one exception: avatars, status dots, toggles and chips stay round.
+Borders are 1px hairlines; the one 2px stroke is the active-tab underline.
 
 ## Components
 
 App code imports every primitive from `#lib/ui`, never from `freehire-design-system` directly.
 
 ### Buttons
-- **Shape:** 8px radius; 14px medium label; heights 32 / 36 / 44px (`sm` / `md` / `lg`),
-  32px square icon button.
-- **Secondary (default):** white with a hairline border and a faint lift; hover fills with `accent`.
-  The one look for every non-primary action.
-- **Primary:** brand-green fill with `brand-foreground` text; hover drops to 90% opacity.
-- **CTA:** primary plus a soft shadow. **One per view**: create the account,
+- **Shape:** square; 14px medium label; heights 32 / 36 / 44px (`sm` / `md` / `lg`), 32px square
+  icon button.
+- **Secondary (default):** sheet fill with a hairline border; hover fills with `accent`. The one
+  look for every non-primary action.
+- **Primary:** orange fill, ink text, ink border; hover drops to 90% opacity.
+- **CTA:** roockio's signature button — orange fill, ink border, mono capitals, and a hard 6px ink
+  shadow it presses into on hover (and fully on click). **One per view**: create the account,
   show the results, pay, apply.
 - **Outline / Ghost:** for tertiary actions and toolbars; hover fills with `accent`.
 - **Destructive:** red fill, only for an irreversible action (account deletion). A reversible
   remove is a ghost button with destructive text.
-- **Focus:** 2px `ring` (brand green) with a 2px offset in the page colour. Disabled is 50% opacity.
+- **Focus:** 2px `ring` (orange) with a 2px offset in the page colour. Disabled is 50% opacity.
 
 ### Badges and Chips
-- **Badge:** 8px radius, 12px medium. `secondary` (grey), `outline`, `brand` (oat-milk tint
-  with deep-oats text), `missing` (faint destructive tint).
+- **Badge:** square, 12px medium. `secondary` (tracing fill), `outline`, `brand` (orange wash
+  with rust text), `missing` (faint destructive tint).
 - **Chip:** fully round, 12px medium. `default`, `primary`, `secondary`, `brand`, `destructive`.
 
 ### Cards / Containers
-- 10px radius, white `card` fill, hairline `border`, `shadow-sm`. Padding comes from the call
-  site, typically 16px.
-- **Alert:** 10px radius, bordered, 16px padding, icon beside the text.
+- Square, sheet `card` fill, hairline `border`, flat. Padding comes from the call site,
+  typically 16px.
+- **Alert:** square, bordered, 16px padding, icon beside the text.
 
 ### Inputs / Fields
-- 36px high, 10px radius, `input`-coloured border, transparent fill (`input / 30%` in dark),
-  12px horizontal padding, muted placeholder. Text is 16px below `sm` and 14px from `sm` up,
-  set globally in `app.css`; don't add a `text-sm` to an input.
+- 36px high, square, `input`-coloured border, transparent fill (`input / 30%` in dark), 12px
+  horizontal padding, muted placeholder. Text is 16px below `sm` and 14px from `sm` up, set
+  globally in `app.css`; don't add a `text-sm` to an input.
 - **Focus:** the border turns `ring` and a 2px ring appears. Wrap a control in `FormField` for its
   label, description, error and ARIA wiring.
 
 ### Navigation
-- **TabStrip:** a row of 14px medium labels over a hairline; the active tab gets a 2px brand
+- **Header nav:** mono capitals with a rust two-digit sheet number (`01 JOBS`), the number
+  `aria-hidden` so the accessible name stays the label.
+- **TabStrip:** a row of 14px medium labels over a hairline; the active tab gets a 2px orange
   underline and `foreground` text, inactive tabs are `muted-foreground`. Scrolls horizontally on
   narrow screens. **Breadcrumbs** and **Pager** cover hierarchy and paging.
 
@@ -370,8 +399,11 @@ or a chart.
 - **Do** use a semantic token (`bg-brand`, `text-muted-foreground`, `border-border`) for every
   colour, radius and spacing value, so the dark theme and future changes reach it.
 - **Do** reach for an existing primitive from `#lib/ui` before building markup by hand.
-- **Do** use `-strong` for status text on the page and `-foreground` for text on a status fill.
+- **Do** put ink text on the orange fill, and use `-strong` for status text on the page and
+  `-foreground` for text on a status fill.
 - **Do** keep one CTA per view and make every other action `secondary`, `outline` or `ghost`.
+- **Do** keep each face to its job: `font-display` for titles, `font-sans` for reading,
+  `font-mono` for labels and figures.
 - **Do** check new or moved primitives visually (Storybook, `pnpm storybook`): Tailwind drops
   unknown classes without failing the build.
 - **Do** give charts a legend and a data table when they use chart slots 3–5.
@@ -380,9 +412,14 @@ or a chart.
 - **Don't** use Tailwind's own palette (`text-amber-600`, `bg-blue-500`), colour literals
   (`#fff`, `rgb()`), or arbitrary values (`p-[13px]`) — `pnpm check:tokens` holds `web/src` to
   a per-file baseline and the package to zero.
-- **Don't** use brand green as decoration, a background panel or a heading colour.
+- **Don't** use orange as decoration or a background panel; rust is the only brand colour in a
+  heading, and only as the italic accent of a display headline.
+- **Don't** put white text on the orange fill.
+- **Don't** add a fourth typeface, load a font from a third-party host, or ask Instrument Serif
+  for a bold.
+- **Don't** soften corners or blur shadows; elevation is a hard ink offset or nothing.
+- **Don't** put the drafting grid behind lists, forms or long text.
 - **Don't** use a filled destructive button for a reversible action.
-- **Don't** add a web font or a second display face.
 - **Don't** set input text under 16px on mobile.
 - **Don't** cycle chart colours or reorder the slots.
 - **Don't** hand-edit `design-system/dist/`; edit `tokens/*.tokens.json` and run `pnpm build`.

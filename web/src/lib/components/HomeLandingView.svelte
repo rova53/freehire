@@ -177,7 +177,10 @@
   <div class="flex flex-col items-center gap-2">
     <!-- A hairline either side of the label turns it into a rule the chips hang from, so the
          two rows read as two labelled shelves rather than loose pills. -->
-    <p class="flex w-full items-center gap-3 text-xs font-medium text-muted-foreground" aria-hidden="true">
+    <p
+      class="flex w-full items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted-foreground"
+      aria-hidden="true"
+    >
       <span class="h-px flex-1 bg-border"></span>
       {label}
       <span class="h-px flex-1 bg-border"></span>
@@ -236,11 +239,12 @@
          on the same screen. Repeating them made the page introduce itself twice before
          it said anything. -->
     <div class="flex flex-col items-center gap-5 text-center">
-      <!-- Two tones, one face: the claim in ink, the proof in pencil. Hierarchy from
-           weight and tone alone, so the line has a stress point without a second typeface. -->
-      <h1 class="text-balance text-4xl font-bold leading-tight tracking-tighter sm:text-5xl">
+      <!-- roockio's headline: the claim upright in ink, the proof in rust italic, both in
+           Instrument Serif. The serif is condensed, so it runs a step larger than the
+           sans it replaced to hold the same presence. -->
+      <h1 class="text-balance text-5xl leading-none sm:text-6xl">
         Every tech job,
-        <span class="text-muted-foreground sm:block">straight from the source.</span>
+        <span class="italic text-brand-strong sm:block">straight from the source.</span>
       </h1>
       <!-- The developer doors live in this one sentence rather than in a row of buttons
            under the box: the box stays the page's only task, and the hero stays two lines. -->
