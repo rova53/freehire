@@ -32,8 +32,8 @@
     <Badge
       variant={chipVariant(skill)}
       class={chipVariant(skill) === 'outline'
-        ? 'max-w-36 gap-1 border-transparent bg-secondary font-normal text-muted-foreground'
-        : 'max-w-36 gap-1'}
+        ? 'max-w-36 gap-1 border-border bg-transparent font-mono font-normal text-muted-foreground'
+        : 'max-w-36 gap-1 font-mono'}
     >
       <SkillIcon slug={skill} />
       <span class="truncate" title={skillLabel(skill)}>{skillLabel(skill)}</span>

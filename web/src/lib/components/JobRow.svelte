@@ -252,7 +252,8 @@
     // reading cursor in the margin, drawn in ink so the page's one brand voice stays the action.
     flat
       ? 'first:rounded-t-xl last:rounded-b-xl before:absolute before:inset-y-3 before:left-0 before:z-10 before:w-1 before:rounded-r-full before:bg-foreground before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-100 focus-within:before:opacity-100'
-      : 'rounded-xl border border-border/70 bg-card hover:border-input',
+      : // roockio's drafting card: square, ink-edged on hover and lifted onto a hard 3px ink shadow.
+        'rounded-xl border border-border bg-card transition hover:border-foreground hover:shadow-md motion-reduce:transition-none',
   ]}
 >
   <!-- The title link stretches over this content area. Keeping the containing block
@@ -281,7 +282,7 @@
             shape="square"
             size="sm"
           />
-          <span class="truncate text-sm font-medium text-muted-foreground">
+          <span class="truncate font-mono text-xs uppercase tracking-wider text-muted-foreground">
             {job.company || 'Unknown company'}
           </span>
           <!-- Who backed the employer, next to the employer. A fact about the company,
@@ -313,8 +314,9 @@
     <h3
       lang={foreignContentLang(job)}
       class={[
-        'font-semibold leading-snug tracking-tight',
-        compact ? 'mt-2 text-base' : 'text-base sm:text-lg',
+        // roockio's display face: the role reads as a headline, in its one real weight.
+        'font-display font-normal leading-tight',
+        compact ? 'mt-2 text-lg' : 'text-xl sm:text-2xl',
         !compact && !hideCompany && 'mt-2',
         // With the rail hidden the title is the top line, so it reserves the corner controls' room the rail would have.
         hideCompany && (!compact && onHide ? 'pr-29' : 'pr-20'),
@@ -331,7 +333,7 @@
         aria-describedby={summary ? summaryId : undefined}
         title={linkTooltip}
         class={[
-          'block decoration-border decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring',
+          'block decoration-brand decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring',
           !flat && 'after:rounded-xl',
         ]}
       >

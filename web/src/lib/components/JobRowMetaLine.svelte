@@ -57,7 +57,9 @@
     <!-- The pay leads into the same line, in ink, rather than standing alone in bold at
        the card's foot, where cards with and without it ended at different heights. -->
     {#if salary}
-      <span class="inline-block whitespace-nowrap text-sm font-bold tabular-nums text-foreground">{salary}</span>
+      <span class="inline-block whitespace-nowrap font-mono text-sm font-semibold tabular-nums text-foreground"
+        >{salary}</span
+      >
     {/if}
   </span>
 {/if}
