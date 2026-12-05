@@ -140,6 +140,14 @@ type RunOptions struct {
 	Concurrency  int
 	MaxPerRun    int
 	CallTimeout  time.Duration
+
+	// ReleaseAllowance gives back the candidate's daily auto-apply unit for a posting
+	// (AllowanceRef) when an attempt leaves the rotation with no application sent: a park or a
+	// terminal failure. The candidate pays for submissions, not for attempts; a retry charges
+	// again. Never called on an uncertain ending (unconfirmed, lost local record): the employer
+	// may hold the application, so it was delivered. Nil skips it (tests, unmetered deployments).
+	// Best-effort: the implementation logs its own failure, which must never change the outcome.
+	ReleaseAllowance func(ctx context.Context, userID, jobID int64)
 }
 
 // RunStats is what the run did.
@@ -216,6 +224,10 @@ func (rn *run) process(ctx context.Context, c Claimed) outbox.Outcome {
 	case StatusParked:
 		if err := rn.store.Park(ctx, c.QueueID, result.Unmapped, result.Reason); err != nil {
 			log.Printf("auto-apply: record parked attempt %d (job %d): %v", c.QueueID, c.JobID, err)
+		} else {
+			// Only once the park is recorded: an unrecorded park leaves the row claimable, and a
+			// later run may still submit it under the charge it already holds.
+			rn.releaseAllowance(ctx, c)
 		}
 		return outbox.Discarded
 	case StatusUnconfirmed:
@@ -275,9 +287,18 @@ func (rn *run) failCaptcha(ctx context.Context, c Claimed, boardSaid string, bud
 		log.Printf("auto-apply: queue entry %d (job %d) dead-lettered after %d captcha refusals: %s", c.QueueID, c.JobID, budget, reason)
 	}
 	if failErr == nil && dead {
+		rn.releaseAllowance(ctx, c)
 		return outbox.DeadLettered
 	}
 	return outbox.Failed
+}
+
+// releaseAllowance gives back the attempt's daily unit through RunOptions.ReleaseAllowance.
+// Callers reach it only for endings where nothing reached the employer.
+func (rn *run) releaseAllowance(ctx context.Context, c Claimed) {
+	if rn.opts.ReleaseAllowance != nil {
+		rn.opts.ReleaseAllowance(ctx, c.UserID, c.JobID)
+	}
 }
 
 func (rn *run) fail(ctx context.Context, c Claimed, err error) outbox.Outcome {
@@ -288,6 +309,7 @@ func (rn *run) fail(ctx context.Context, c Claimed, err error) outbox.Outcome {
 		log.Printf("auto-apply: queue entry %d (job %d) dead-lettered: %v", c.QueueID, c.JobID, err)
 	}
 	if failErr == nil && dead {
+		rn.releaseAllowance(ctx, c)
 		return outbox.DeadLettered
 	}
 	return outbox.Failed

@@ -333,6 +333,10 @@ func (h *assistantHandlers) decideAutoApplyReview(ctx context.Context, entry aut
 		// a concurrent decision won the race.
 		return fiber.NewError(fiber.StatusConflict, "this entry has already been reviewed")
 	}
+	if decision == autoApplyReviewDeclined {
+		// A declined entry is never claimed, so nothing will be sent: the unit Start charged goes back.
+		h.releaseAutoApplyAllowance(ctx, entry.UserID, entry.JobID)
+	}
 
 	h.publishReviewDecided(ctx, entry.ID, decision)
 	return nil
