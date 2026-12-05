@@ -23,7 +23,7 @@
         <code class="font-mono text-foreground">--json</code> for machine-readable output.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <Button href={resolve('/cli')} variant="primary" size="lg">Explore the CLI</Button>
+        <Button href={resolve('/cli')} variant="secondary" size="lg">Explore the CLI</Button>
         <Button href={CLI} target="_blank" rel="noopener noreferrer" variant="ghost" size="lg">View on GitHub ↗</Button>
       </div>
     </div>
@@ -56,7 +56,7 @@ freehire save <span class="text-foreground">&lt;slug&gt;</span></pre>
       the frontend is Svelte, the license is MIT — issues and pull requests welcome.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <Button href={ISSUES} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
+      <Button href={ISSUES} target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
         Add a source ↗
       </Button>
       <Button href={GITHUB} target="_blank" rel="noopener noreferrer" variant="ghost" size="lg">
@@ -73,7 +73,7 @@ freehire save <span class="text-foreground">&lt;slug&gt;</span></pre>
   <h2 class="mt-6 max-w-md text-3xl font-semibold tracking-tight sm:text-4xl">Frequently asked questions.</h2>
   <dl class="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
     {#each HOME_FAQ as item (item.question)}
-      <div class="bg-background p-6 sm:p-7">
+      <div class="bg-card p-6 transition-colors duration-150 hover:bg-accent/40 sm:p-8">
         <dt class="text-lg font-semibold tracking-tight">{item.question}</dt>
         <dd class="mt-2 text-sm leading-relaxed text-muted-foreground">{item.answer}</dd>
       </div>

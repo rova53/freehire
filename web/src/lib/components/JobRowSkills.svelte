@@ -29,7 +29,12 @@
   <!-- Use the same labels as the filters. Chips stay display-only under the
          stretched title link; definitions live on the posting itself. -->
   {#each shownSkills as skill (skill)}
-    <Badge variant={chipVariant(skill)} class="max-w-[9rem] gap-1">
+    <Badge
+      variant={chipVariant(skill)}
+      class={chipVariant(skill) === 'outline'
+        ? 'max-w-36 gap-1 border-transparent bg-secondary font-normal text-muted-foreground'
+        : 'max-w-36 gap-1'}
+    >
       <SkillIcon slug={skill} />
       <span class="truncate" title={skillLabel(skill)}>{skillLabel(skill)}</span>
     </Badge>

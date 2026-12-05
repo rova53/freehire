@@ -51,7 +51,6 @@
   "web/src/lib/components/JobDrawerEmailList.svelte": 1,
   "web/src/lib/components/JobMatchBar.svelte": 1,
   "web/src/lib/components/JobRow.svelte": 1,
-  "web/src/lib/components/JobRowSkills.svelte": 1,
   "web/src/lib/components/JobsSidebar.svelte": 1,
   "web/src/lib/components/JobView.svelte": 2,
   "web/src/lib/components/MatchAnalysisProgress.svelte": 2,

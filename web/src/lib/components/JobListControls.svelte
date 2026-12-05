@@ -43,7 +43,7 @@
   <span class="hidden sm:inline">{openBound ? 'Open' : 'Posted'}</span>
   <select
     aria-label={openBound ? 'Open within' : 'Posted within'}
-    class="rounded-lg border border-input bg-transparent py-2 pl-2 text-sm max-sm:max-w-20 text-foreground transition-colors focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-1 dark:bg-input/30"
+    class="rounded-lg border border-input bg-transparent py-2 pl-2 text-sm max-sm:max-w-20 text-foreground transition-colors duration-150 hover:bg-accent focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-1 dark:bg-input/30"
     value={String((openBound ? filters.value.openWithinDays : filters.value.postedWithinDays) ?? '')}
     onchange={(e) => {
       const days = Number(e.currentTarget.value) || null;
@@ -65,7 +65,7 @@
   <span class="hidden sm:inline">Sort</span>
   <select
     aria-label="Sort jobs"
-    class="rounded-lg border border-input bg-transparent py-2 pl-2 text-sm max-sm:max-w-24 text-foreground transition-colors focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-1 dark:bg-input/30"
+    class="rounded-lg border border-input bg-transparent py-2 pl-2 text-sm max-sm:max-w-24 text-foreground transition-colors duration-150 hover:bg-accent focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-1 dark:bg-input/30"
     value={selectedSort}
     onchange={(e) => filters.setSort(e.currentTarget.value as JobSort)}
   >

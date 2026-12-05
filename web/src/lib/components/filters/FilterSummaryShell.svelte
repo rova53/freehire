@@ -124,8 +124,11 @@
   {@render afterButton?.()}
 
   {#if groups.length === 0}
-    <div class="px-1 text-sm text-muted-foreground">
-      No filters yet.<br />Open <b>All filters</b> to refine.
+    <!-- A quiet placeholder with the shape of the chip groups it stands in for: a dashed
+         hairline frame, what the feed is doing now, and the way in. -->
+    <div class="flex flex-col gap-1 rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
+      <p class="font-medium text-foreground">Showing every job</p>
+      <p>No filters yet.<br />Open <b>All filters</b> to refine.</p>
     </div>
   {:else}
     {#each groups as g (g.label)}

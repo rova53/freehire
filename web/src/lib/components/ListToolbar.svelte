@@ -140,7 +140,7 @@
      live in the sidebar). The two are gated INDEPENDENTLY — a list standing in a prompt
      has no total but must keep its controls reachable. -->
 {#if total !== null || controls || leading}
-  <div class="mb-3 hidden items-center justify-end gap-3 md:flex">
+  <div class="mb-4 hidden items-center justify-end gap-3 md:flex">
     {#if leading}<div class="mr-auto">{@render leading()}</div>{/if}
     {#if total !== null}
       <span class="text-sm text-muted-foreground">

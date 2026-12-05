@@ -247,13 +247,17 @@
 <div
   data-testid="job-card"
   class={[
-    'group relative transition hover:bg-accent',
-    flat ? 'first:rounded-t-xl last:rounded-b-xl' : 'rounded-xl border border-border/70 bg-card hover:border-brand',
+    'group relative transition-colors duration-150 hover:bg-accent/60',
+    // The flat row marks the one under the pointer or keyboard with a 4px ink tab on its leading edge — a
+    // reading cursor in the margin, drawn in ink so the page's one brand voice stays the action.
+    flat
+      ? 'first:rounded-t-xl last:rounded-b-xl before:absolute before:inset-y-3 before:left-0 before:z-10 before:w-1 before:rounded-r-full before:bg-foreground before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-100 focus-within:before:opacity-100'
+      : 'rounded-xl border border-border/70 bg-card hover:border-input',
   ]}
 >
   <!-- The title link stretches over this content area. Keeping the containing block
        here leaves footer actions outside it; corner controls sit above it at z-10. -->
-  <div class={['relative isolate hover:opacity-100', compact ? 'p-3' : 'px-4 py-3.5']} class:opacity-90={isViewed}>
+  <div class={['relative isolate hover:opacity-100', compact ? 'p-3' : 'px-4 py-4']} class:opacity-90={isViewed}>
     <!-- Company + timestamp rail: a quiet eyebrow that yields the stage to the title.
        The name truncates to a single line, so a long company (e.g. "Veterinary
        Emergency Group (VEG)") keeps the logo centred and the card rhythm even
@@ -311,7 +315,7 @@
       class={[
         'font-semibold leading-snug tracking-tight',
         compact ? 'mt-2 text-base' : 'text-base sm:text-lg',
-        !compact && !hideCompany && 'mt-1.5',
+        !compact && !hideCompany && 'mt-2',
         // With the rail hidden the title is the top line, so it reserves the corner controls' room the rail would have.
         hideCompany && (!compact && onHide ? 'pr-29' : 'pr-20'),
         hideCompany && touchActions && 'pointer-coarse:pr-39',
@@ -327,7 +331,7 @@
         aria-describedby={summary ? summaryId : undefined}
         title={linkTooltip}
         class={[
-          'block after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring',
+          'block decoration-border decoration-1 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:z-10 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring',
           !flat && 'after:rounded-xl',
         ]}
       >

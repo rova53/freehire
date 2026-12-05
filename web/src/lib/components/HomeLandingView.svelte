@@ -175,17 +175,25 @@
      places — and they differ only in what they list, so they are one shape. -->
 {#snippet chipRow(label: string, chips: Chip[])}
   <div class="flex flex-col items-center gap-2">
-    <p class="text-xs text-muted-foreground" aria-hidden="true">{label}</p>
+    <!-- A hairline either side of the label turns it into a rule the chips hang from, so the
+         two rows read as two labelled shelves rather than loose pills. -->
+    <p class="flex w-full items-center gap-3 text-xs font-medium text-muted-foreground" aria-hidden="true">
+      <span class="h-px flex-1 bg-border"></span>
+      {label}
+      <span class="h-px flex-1 bg-border"></span>
+    </p>
     <nav aria-label={label} class="flex flex-wrap justify-center gap-2">
       {#each chips as chip (chip.href)}
         <!-- eslint-disable svelte/no-navigation-without-resolve -- feedHref resolves /jobs and appends the serialized filter -->
         <a
           href={chip.href}
-          class="rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-brand-strong hover:text-foreground"
+          class="rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground shadow-sm transition-all duration-150 hover:-translate-y-px hover:border-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
           {chip.label}
           {#if chip.count !== undefined}
-            <span class="ml-1 text-xs tabular-nums">{chip.count.toLocaleString('en-US')}</span>
+            <span class="ml-1 font-mono text-xs tabular-nums text-muted-foreground"
+              >{chip.count.toLocaleString('en-US')}</span
+            >
           {/if}
         </a><!-- eslint-enable svelte/no-navigation-without-resolve -->
       {/each}
@@ -200,7 +208,7 @@
   <!-- eslint-disable svelte/no-navigation-without-resolve -- every caller passes a resolve() result; the rule cannot see through a snippet parameter -->
   <a
     {href}
-    class="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+    class="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors duration-150 hover:decoration-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
   >
     {text}
     <ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -221,15 +229,18 @@
      fade from the top, moved to the horizontal centre because this hero is not a left
      column beside a visual. -->
 <section
-  class="dot-grid dot-grid-centred -mx-4 flex min-h-[calc(100svh-19rem)] flex-col items-center justify-center px-4 pb-10 pt-10"
+  class="dot-grid dot-grid-centred -mx-4 flex min-h-[calc(100svh-19rem)] flex-col items-center justify-center px-4 pb-12 pt-12"
 >
-  <div class="flex w-full max-w-2xl flex-col items-center gap-6">
+  <div class="flex w-full max-w-2xl flex-col items-center gap-8">
     <!-- No mark or wordmark here: the header carries both, three centimetres above and
          on the same screen. Repeating them made the page introduce itself twice before
          it said anything. -->
     <div class="flex flex-col items-center gap-5 text-center">
-      <h1 class="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-        Every tech job, straight from the source.
+      <!-- Two tones, one face: the claim in ink, the proof in pencil. Hierarchy from
+           weight and tone alone, so the line has a stress point without a second typeface. -->
+      <h1 class="text-balance text-4xl font-bold leading-tight tracking-tighter sm:text-5xl">
+        Every tech job,
+        <span class="text-muted-foreground sm:block">straight from the source.</span>
       </h1>
       <!-- The developer doors live in this one sentence rather than in a row of buttons
            under the box: the box stays the page's only task, and the hero stays two lines. -->
@@ -296,15 +307,23 @@
        zero. `tabular-nums` keeps the row from twitching as the counts move. -->
   <section class="border-t border-border py-10">
     <SectionLabel as="h2" text="The catalogue, today" />
-    <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+    <!-- A ledger: the figures share one hairline-bordered strip, cells divided by the
+         border showing through a 1px gap. Flex-wrap with growing cells, not a grid, so
+         a cold snapshot that leaves one or two figures fills the strip instead of
+         exposing an empty grey cell. -->
+    <dl
+      class="mt-6 flex w-fit max-w-full flex-wrap gap-px overflow-hidden rounded-xl border border-border bg-border shadow-sm"
+    >
       {#each figures as f (f.label)}
         <!-- `flex-col-reverse` so the number reads first and the label sits under it,
              while the DOM keeps the term before its description. The label is written
              once and is its own <dt>: an sr-only copy plus an aria-label plus a visible
              span was three spellings of one word, and each could go stale alone. -->
-        <div class="flex flex-col-reverse gap-1">
+        <div
+          class="flex min-w-0 flex-none grow-0 basis-40 flex-col-reverse gap-1 bg-card px-5 py-4 sm:basis-auto sm:min-w-40 sm:px-6"
+        >
           <dt class="text-sm text-muted-foreground">{f.label}</dt>
-          <dd class="text-3xl font-semibold tabular-nums tracking-tight sm:text-4xl">
+          <dd class="font-mono text-3xl font-semibold tabular-nums tracking-tighter sm:text-4xl">
             {f.value}
           </dd>
         </div>
@@ -328,7 +347,9 @@
        390px phone and gave the whole page a horizontal scrollbar. Tailwind's `grid-cols-*`
        are `repeat(N, minmax(0, 1fr))` for exactly this, and the `pre` scrolls itself. -->
   <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-    <div class="flex flex-col gap-5 rounded-xl border border-border p-6 sm:p-8">
+    <div
+      class="flex flex-col gap-5 rounded-xl border border-border bg-card p-6 shadow-sm transition-colors duration-250 hover:border-input sm:p-8"
+    >
       <h3 class="text-2xl font-semibold tracking-tight">Search and track from your AI assistant.</h3>
       <p class="text-sm leading-relaxed text-muted-foreground">
         Add freehire to your assistant and ask for jobs in plain words.
@@ -345,7 +366,9 @@
       </div>
     </div>
 
-    <div class="flex flex-col gap-5 rounded-xl border border-border p-6 sm:p-8">
+    <div
+      class="flex flex-col gap-5 rounded-xl border border-border bg-card p-6 shadow-sm transition-colors duration-250 hover:border-input sm:p-8"
+    >
       <div class="flex flex-col gap-3">
         <h3 class="text-2xl font-semibold tracking-tight">Apply where you already are.</h3>
         <p class="text-sm leading-relaxed text-muted-foreground">
@@ -357,14 +380,14 @@
       <!-- The same preview as /features/extension, drawn smaller: `zoom` shrinks the layout box too, unlike a transform. -->
       <!-- Centred in whatever height the taller card beside it leaves, so the spare room
            sits around the preview instead of as one empty band above the buttons. -->
-      <div class="flex flex-1 items-center"><div class="w-full [zoom:0.7]"><ExtensionPanelPreview /></div></div>
+      <div class="flex flex-1 items-start"><div class="w-full [zoom:0.85]"><ExtensionPanelPreview /></div></div>
 
       <div class="mt-auto flex flex-wrap items-center justify-end gap-3">
-        <Button href={EXTENSION_STORE_URL} target="_blank" variant="primary" size="md">
+        <Button href={EXTENSION_STORE_URL} target="_blank" variant="secondary" size="md">
           <ProviderIcon provider="chrome" class="size-4" />
           Add to Chrome
         </Button>
-        <Button href={EXTENSION_FIREFOX_URL} target="_blank" variant="outline" size="md">
+        <Button href={EXTENSION_FIREFOX_URL} target="_blank" variant="secondary" size="md">
           <ProviderIcon provider="firefox" class="size-4" />
           Add to Firefox
         </Button>
