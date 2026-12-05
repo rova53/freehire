@@ -53,6 +53,16 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+  /* Page titles speak in roockio's display face. Instrument Serif has one weight, so
+     synthesis is off: a `font-bold` left on an h1 renders the real 400 instead of a
+     smeared fake bold. Utilities still win over this base layer, so an h1 styled as a
+     UI label keeps its own family. Smaller headings opt in with `font-display`. */
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.01em;
+  }
   /* Mobile Safari zooms toward any focused input whose text is < 16px, yanking
      the viewport. 16px on small screens disables that zoom; the denser 14px
      returns at sm+. Centralized here so every input is covered and no call site
@@ -172,9 +182,20 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(var(--muted-foreground) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  opacity: 0.16;
+  /* roockio's drafting grid: a major line every 120px over a minor one every 24px,
+     both in the ink colour so the grid flips with the theme. */
+  background-image:
+    linear-gradient(var(--foreground) 1px, transparent 1px),
+    linear-gradient(90deg, var(--foreground) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklab, var(--foreground) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 40%, transparent) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: center top;
+  opacity: 0.14;
   -webkit-mask-image: radial-gradient(ellipse 90% 75% at 25% 0%, #000 18%, transparent 80%);
   mask-image: radial-gradient(ellipse 90% 75% at 25% 0%, #000 18%, transparent 80%);
 }

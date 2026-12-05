@@ -1,9 +1,24 @@
 {
-  "$description": "Border radius scale. Base --radius ported from web/src/app.css :root (0.625rem). Derived sizes match the @theme inline calc() derivations.",
+  "$description": "Border radius scale — roockio draws square corners, so every step is 0. The steps are kept so call sites stay semantic and a future softening is one edit.",
   "$type": "dimension",
-  "radius": { "$value": "0.625rem", "$description": "Base radius (10px). The scale derives from this." },
-  "radius-sm": { "$value": "calc(0.625rem * 0.6)", "$description": "6px — chips, badges, small inputs." },
-  "radius-md": { "$value": "calc(0.625rem * 0.8)", "$description": "8px — buttons, inputs." },
-  "radius-lg": { "$value": "0.625rem", "$description": "10px — cards, dialogs." },
-  "radius-xl": { "$value": "calc(0.625rem * 1.4)", "$description": "14px — large containers." }
+  "radius": {
+    "$value": "0rem",
+    "$description": "Base radius: 0 (square, roockio)."
+  },
+  "radius-sm": {
+    "$value": "0rem",
+    "$description": "0 — chips, badges, small inputs."
+  },
+  "radius-md": {
+    "$value": "0rem",
+    "$description": "0 — buttons, inputs."
+  },
+  "radius-lg": {
+    "$value": "0rem",
+    "$description": "0 — cards, dialogs."
+  },
+  "radius-xl": {
+    "$value": "0rem",
+    "$description": "0 — large containers."
+  }
 }

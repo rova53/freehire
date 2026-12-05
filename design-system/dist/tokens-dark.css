@@ -1,29 +1,29 @@
 .dark {
-  --background: oklch(0.16 0.006 110);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.155 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.155 0 0);
-  --secondary: oklch(0.31 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.24 0 0);
-  --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.27 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #14161b;
+  --foreground: #ece8dd;
+  --card: #1b1d23;
+  --card-foreground: #ece8dd;
+  --popover: #22252c;
+  --popover-foreground: #ece8dd;
+  --primary: #ece8dd;
+  --primary-foreground: #14161b;
+  --secondary: #2a2d34;
+  --secondary-foreground: #ece8dd;
+  --muted: #22252c;
+  --muted-foreground: #a9a69c;
+  --accent: #2e3138;
+  --accent-foreground: #ece8dd;
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.16 0 0);
   --destructive-strong: oklch(0.704 0.191 22.216); /** Same as the action color: on the dark background it already clears 4.5:1. */
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 35%);
-  --ring: oklch(0.6 0.09 118);
-  --brand: oklch(0.72 0.095 121); /** Oats green on dark — calmer olive (not neon) with dark ink. */
-  --brand-foreground: oklch(0.18 0.02 120);
-  --brand-strong: oklch(0.79 0.1 118);
-  --brand-muted: oklch(0.31 0.045 118);
-  --brand-ring: oklch(0.6 0.09 118);
+  --border: oklch(0.93 0.017 90 / 12%); /** Hairline in paper ink at 12% on the dark sheet. Written as oklch with alpha: the color/css transform drops the alpha of an rgb() value. */
+  --input: #6e6b63;
+  --ring: #ff6a2b; /** Focus ring on dark: the brand orange, 6.3:1 on the ink background. */
+  --brand: #ff6a2b; /** roockio signal orange, one step lighter for the dark sheet (#ff6a2b, the orange roockio itself uses on dark), with ink text (6.3:1). */
+  --brand-foreground: #14161b; /** Text/icon on the brand fill: ink. */
+  --brand-strong: #ff8a57; /** Brand text and the italic heading accent on dark: light orange, 7.8:1 on the ink background. */
+  --brand-muted: #3a2117; /** Dark orange tint behind brand-strong text in badges and chips (6.4:1). */
+  --brand-ring: #ff6a2b; /** Outline on brand surfaces on dark: the orange itself. */
   --warning: oklch(0.828 0.189 84.429); /** Caution fill. The solid block that marks something as needing attention. */
   --warning-foreground: oklch(0.279 0.077 45.635); /** Text on the caution fill. */
   --warning-strong: oklch(0.828 0.189 84.429); /** Caution text and borders on the page background, where the fill is not legible. */

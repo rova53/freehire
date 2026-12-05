@@ -1,5 +1,5 @@
 import adapter from '@sveltejs/adapter-node';
-import { defineConfig } from 'vite';
+import { defineConfig, searchForWorkspaceRoot } from 'vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { svelteOptions } from './svelte.options.ts';
@@ -149,6 +149,14 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: false,
+    // The design system is a sibling linked package, outside web/, and its theme.css
+    // pulls the brand fonts from design-system/node_modules. Vite's dev server refuses
+    // to serve files outside the workspace root (403), so the fonts fell back to Times
+    // in dev only — the production build copies them into the bundle regardless.
+    // Setting `allow` replaces the default, so the workspace root is listed too.
+    fs: {
+      allow: [searchForWorkspaceRoot(process.cwd()), '../design-system'],
+    },
     // Bind to all interfaces (not just localhost) so the dev server is
     // reachable from other devices (e.g. a phone) on the same LAN.
     host: true,

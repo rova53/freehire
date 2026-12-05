@@ -178,13 +178,16 @@
           <!-- Labels only, no glyphs: a row of icon+word pairs reads as one busy strip,
                and the word already names the destination. The burger keeps the glyphs. -->
           {#each HEADER_LINKS as link, i (link.href)}
+            <!-- roockio's drafting nav: mono capitals with a rust sheet number. The number
+                 is aria-hidden so the link's accessible name stays the bare label. -->
             <a
               href={resolve(toPath(link.href))}
               class={[
-                'flex items-center whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground',
+                'flex items-center gap-1.5 whitespace-nowrap font-mono text-xs uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground',
                 i >= LINKS_BELOW_LG && 'hidden lg:flex',
               ]}
             >
+              <span aria-hidden="true" class="text-brand-strong">{String(i + 1).padStart(2, '0')}</span>
               {link.label}
             </a>
           {/each}

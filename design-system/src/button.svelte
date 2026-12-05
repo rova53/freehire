@@ -5,10 +5,12 @@
     base: 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
     variants: {
       variant: {
-        primary: 'bg-brand text-brand-foreground hover:opacity-90',
+        // Signal orange with ink text and an ink edge, as roockio draws its buttons.
+        primary: 'border border-foreground bg-brand text-brand-foreground hover:opacity-90',
         // The page's one call to action (create the account, show the results, pay,
-        // apply on a job page): the brand fill, lifted by a soft shadow. One per view.
-        cta: 'bg-brand text-brand-foreground shadow-sm hover:opacity-90',
+        // apply on a job page): roockio's signature button — orange, ink edge, mono
+        // capitals and a hard 6px ink shadow it presses into on hover. One per view.
+        cta: 'border border-foreground bg-brand font-mono text-xs uppercase tracking-widest text-brand-foreground shadow-lg transition duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-md active:translate-x-1.5 active:translate-y-1.5 active:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0',
         // A bordered white button, lifted a hair off the page: the one look for every
         // non-primary action. It was a grey fill, which beside the outline buttons made two
         // secondary styles that no reader could tell a rule apart from.

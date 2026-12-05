@@ -2,46 +2,46 @@
   "$description": "Dark-mode color overrides. Same token paths as color.tokens.json; SD merges these into the .dark output. Values ported from web/src/app.css .dark block.",
   "$type": "color",
   "background": {
-    "$value": "oklch(0.16 0.006 110)"
+    "$value": "#14161b"
   },
   "foreground": {
-    "$value": "oklch(0.985 0 0)"
+    "$value": "#ece8dd"
   },
   "card": {
-    "$value": "oklch(0.155 0 0)"
+    "$value": "#1b1d23"
   },
   "card-foreground": {
-    "$value": "oklch(0.985 0 0)"
+    "$value": "#ece8dd"
   },
   "popover": {
-    "$value": "oklch(0.21 0 0)"
+    "$value": "#22252c"
   },
   "popover-foreground": {
-    "$value": "oklch(0.985 0 0)"
+    "$value": "#ece8dd"
   },
   "primary": {
-    "$value": "oklch(0.985 0 0)"
+    "$value": "#ece8dd"
   },
   "primary-foreground": {
-    "$value": "oklch(0.155 0 0)"
+    "$value": "#14161b"
   },
   "secondary": {
-    "$value": "oklch(0.31 0 0)"
+    "$value": "#2a2d34"
   },
   "secondary-foreground": {
-    "$value": "oklch(0.985 0 0)"
+    "$value": "#ece8dd"
   },
   "muted": {
-    "$value": "oklch(0.24 0 0)"
+    "$value": "#22252c"
   },
   "muted-foreground": {
-    "$value": "oklch(0.72 0 0)"
+    "$value": "#a9a69c"
   },
   "accent": {
-    "$value": "oklch(0.27 0 0)"
+    "$value": "#2e3138"
   },
   "accent-foreground": {
-    "$value": "oklch(0.985 0 0)"
+    "$value": "#ece8dd"
   },
   "destructive": {
     "$value": "oklch(0.704 0.191 22.216)"
@@ -54,29 +54,35 @@
     "$description": "Same as the action color: on the dark background it already clears 4.5:1."
   },
   "border": {
-    "$value": "oklch(1 0 0 / 8%)"
+    "$value": "oklch(0.93 0.017 90 / 12%)",
+    "$description": "Hairline in paper ink at 12% on the dark sheet. Written as oklch with alpha: the color/css transform drops the alpha of an rgb() value."
   },
   "input": {
-    "$value": "oklch(1 0 0 / 35%)"
+    "$value": "#6e6b63"
   },
   "ring": {
-    "$value": "{brand-ring}"
+    "$value": "{brand}",
+    "$description": "Focus ring on dark: the brand orange, 6.3:1 on the ink background."
   },
   "brand": {
-    "$value": "oklch(0.72 0.095 121)",
-    "$description": "Oats green on dark — calmer olive (not neon) with dark ink."
+    "$value": "#ff6a2b",
+    "$description": "roockio signal orange, one step lighter for the dark sheet (#ff6a2b, the orange roockio itself uses on dark), with ink text (6.3:1)."
   },
   "brand-foreground": {
-    "$value": "oklch(0.18 0.02 120)"
+    "$value": "#14161b",
+    "$description": "Text/icon on the brand fill: ink."
   },
   "brand-strong": {
-    "$value": "oklch(0.79 0.1 118)"
+    "$value": "#ff8a57",
+    "$description": "Brand text and the italic heading accent on dark: light orange, 7.8:1 on the ink background."
   },
   "brand-muted": {
-    "$value": "oklch(0.31 0.045 118)"
+    "$value": "#3a2117",
+    "$description": "Dark orange tint behind brand-strong text in badges and chips (6.4:1)."
   },
   "brand-ring": {
-    "$value": "oklch(0.6 0.09 118)"
+    "$value": "#ff6a2b",
+    "$description": "Outline on brand surfaces on dark: the orange itself."
   },
   "warning": {
     "$value": "oklch(0.828 0.189 84.429)",

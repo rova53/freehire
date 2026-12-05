@@ -83,7 +83,7 @@
       "type": "foundation",
       "category": "typography",
       "name": "Typography",
-      "description": "Font families, 8 font sizes, 4 font weights, 3 line heights.",
+      "description": "Three font families (roockio brand: Instrument Serif display, Hanken Grotesk body, JetBrains Mono labels), 8 font sizes, 4 font weights, 3 line heights.",
       "source": {
         "file": "../../tokens/typography.tokens.json",
         "path": ""
@@ -91,6 +91,7 @@
       "tokens": [
         "font-sans",
         "font-mono",
+        "font-display",
         "font-size-xs",
         "font-size-sm",
         "font-size-base",
@@ -113,7 +114,7 @@
       "type": "foundation",
       "category": "radius",
       "name": "Radius",
-      "description": "Base radius (0.625rem) with sm/md/lg/xl derivations.",
+      "description": "Square corners (roockio): base radius 0 with sm/md/lg/xl steps kept at 0.",
       "source": {
         "file": "../../tokens/radius.tokens.json",
         "path": ""
@@ -131,7 +132,7 @@
       "type": "foundation",
       "category": "shadow",
       "name": "Shadow",
-      "description": "4-step elevation scale: sm (dropdowns), md (cards), lg (dialogs), xl (overlays).",
+      "description": "Hard, unblurred ink offsets (roockio): sm flat (cards), md 3px (popovers), lg 6px (CTA, dialogs), xl 8px (overlays).",
       "source": {
         "file": "../../tokens/shadow.tokens.json",
         "path": ""

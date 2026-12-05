@@ -2,59 +2,59 @@
   "$description": "Semantic color tokens. Light-mode values; dark overrides in color-dark.tokens.json. Ported from web/src/app.css :root block — do not drop or rename without reason.",
   "$type": "color",
   "background": {
-    "$value": "oklch(0.997 0.003 130)",
-    "$description": "Page background. One fill for the whole canvas; separation comes from spacing and thin borders."
+    "$value": "#ece8dd",
+    "$description": "Page background — roockio drafting paper (#ece8dd). One fill for the whole canvas; the blueprint grid is drawn over it in app.css."
   },
   "foreground": {
-    "$value": "oklch(0.13 0 0)",
+    "$value": "#14161b",
     "$description": "Default text color."
   },
   "card": {
-    "$value": "oklch(1 0 0)",
-    "$description": "Card surface fill."
+    "$value": "#f5f2ea",
+    "$description": "Card surface — a lighter sheet of the same paper, so a card lifts off the page by tone and its ink hairline."
   },
   "card-foreground": {
-    "$value": "oklch(0.13 0 0)",
+    "$value": "#14161b",
     "$description": "Text on card surface."
   },
   "popover": {
-    "$value": "oklch(1 0 0)",
+    "$value": "#f5f2ea",
     "$description": "Popover/dropdown surface fill."
   },
   "popover-foreground": {
-    "$value": "oklch(0.13 0 0)",
+    "$value": "#14161b",
     "$description": "Text on popover surface."
   },
   "primary": {
-    "$value": "oklch(0.13 0 0)",
+    "$value": "#14161b",
     "$description": "Primary action color (high-contrast neutral)."
   },
   "primary-foreground": {
-    "$value": "oklch(1 0 0)",
+    "$value": "#f5f2ea",
     "$description": "Text/icon on primary surface."
   },
   "secondary": {
-    "$value": "oklch(0.955 0 0)",
+    "$value": "#e2ddcf",
     "$description": "Secondary surface fill."
   },
   "secondary-foreground": {
-    "$value": "oklch(0.13 0 0)",
+    "$value": "#14161b",
     "$description": "Text on secondary surface."
   },
   "muted": {
-    "$value": "oklch(0.955 0 0)",
+    "$value": "#e2ddcf",
     "$description": "Muted surface fill (same as secondary in light)."
   },
   "muted-foreground": {
-    "$value": "oklch(0.43 0 0)",
-    "$description": "Low-emphasis text (captions, placeholders)."
+    "$value": "#4a4c52",
+    "$description": "Low-emphasis text (captions, placeholders): graphite, 7.0:1 on the paper."
   },
   "accent": {
-    "$value": "oklch(0.93 0 0)",
+    "$value": "#dad4c4",
     "$description": "Accent surface fill (hover states, highlights)."
   },
   "accent-foreground": {
-    "$value": "oklch(0.13 0 0)",
+    "$value": "#14161b",
     "$description": "Text on accent surface."
   },
   "destructive": {
@@ -70,36 +70,36 @@
     "$description": "Destructive text on the page background or a destructive tint, where the action color falls short of 4.5:1."
   },
   "border": {
-    "$value": "oklch(0.92 0 0)",
-    "$description": "Default border color."
+    "$value": "#c9c4b6",
+    "$description": "Default border: an ink hairline on paper (roockio rules are ink at low opacity, flattened here to one solid value)."
   },
   "input": {
-    "$value": "oklch(0.66 0 0)",
-    "$description": "Input border/fill color. Dark enough (3.1:1 on the page and on cards) that a field's edge identifies it as a control (WCAG 1.4.11); at 0.93 it measured 1.2:1 and empty fields vanished into the page."
+    "$value": "#7c796f",
+    "$description": "Input border. 3.6:1 on the paper and 3.9:1 on cards, so an empty field reads as a control (WCAG 1.4.11)."
   },
   "ring": {
     "$value": "{brand}",
-    "$description": "Focus ring color: the brand fill, which clears 3:1 against every light surface (WCAG 1.4.11). brand-ring is too pale for a focus indicator on the page background (1.9:1)."
+    "$description": "Focus ring: the brand orange, 3.2:1 on the paper (WCAG 1.4.11)."
   },
   "brand": {
-    "$value": "#5b6f00",
-    "$description": "Brand CTA fill — oats green, dark olive (Granola palette)."
+    "$value": "#e8480f",
+    "$description": "Brand CTA fill — roockio signal orange (#e8480f). Text on it is ink, never white (ink 4.6:1, white 2.9:1)."
   },
   "brand-foreground": {
-    "$value": "#f3f6e2",
-    "$description": "Text/icon on brand surface."
+    "$value": "#14161b",
+    "$description": "Text/icon on the brand fill: ink."
   },
   "brand-strong": {
-    "$value": "#4c5c00",
-    "$description": "Darker brand tone for readable text/links."
+    "$value": "#a02805",
+    "$description": "Rust (#a02805): brand-coloured text, links and the italic accent in display headings. 6.1:1 on the paper."
   },
   "brand-muted": {
-    "$value": "#e5eacd",
-    "$description": "Soft brand tint for chips/badges."
+    "$value": "#f7d8c8",
+    "$description": "Soft orange tint behind brand-strong text in brand badges and chips (5.6:1)."
   },
   "brand-ring": {
-    "$value": "#b2c248",
-    "$description": "Focus outline color on brand surfaces."
+    "$value": "#14161b",
+    "$description": "Outline on brand surfaces: ink, matching roockio's ink-bordered orange buttons."
   },
   "warning": {
     "$value": "oklch(0.769 0.188 70.08)",

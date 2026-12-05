@@ -13,6 +13,16 @@
 @import "../dist/tokens-light.css";
 @import "../dist/tokens-dark.css";
 
+/* The roockio brand faces, self-hosted (no third-party font host, so no font-src to
+   widen and no request leaving the origin). Each file declares `font-display: swap`
+   and per-subset `unicode-range`, so the system stack paints first and only the
+   subsets a page uses are fetched. Instrument Serif ships regular and italic only —
+   it is a display face and the tokens never ask it for a weight. */
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
 /* Consumers resolve this package through node_modules, which Tailwind v4's
    automatic source detection skips — without this scan the utilities used
    inside the primitives are never emitted and they render unstyled. `@source`
@@ -173,8 +183,23 @@ select:not([multiple], [size]) {
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
+  /* The steps the tokens don't name still follow the base, so a stray `rounded-2xl`
+     squares off with everything else instead of keeping Tailwind's soft default.
+     `rounded-full` is untouched: avatars, status dots and toggles stay round. */
+  --radius-xs: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  /* `font-display` → Instrument Serif, for headings only. */
+  --font-display: var(--font-display);
+  /* Hard, unblurred offset shadows in the ink colour (roockio). Without this bridge
+     `shadow-*` would keep Tailwind's soft defaults and ignore the tokens. */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
   /* The z-index tokens ship as plain custom properties; Tailwind only mints
      `z-<name>` utilities from the --z-index-* namespace. */
   --z-index-dropdown: var(--z-dropdown);
