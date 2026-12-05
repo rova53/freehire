@@ -238,14 +238,14 @@ type AllowanceRefusal struct{ Decision plan.Decision }
 func (r *AllowanceRefusal) Error() string { return "autoapply: start refused: allowance spent" }
 
 // queueableUnadvertised are the providers auto-apply queues but the auto_apply_available
-// facet does not advertise. Recruitee: its attempts tailor and are reviewed, then park with a
-// named reason because no submit path drives them (atsapply has no schema fetcher for it).
+// facet does not advertise. Empty on purpose.
 //
-// A product decision to make on purpose, never one to drift into: each entry spends a daily
-// tailoring turn on attempts that cannot end in a submission.
-var queueableUnadvertised = map[string]bool{
-	"recruitee": true,
-}
+// Recruitee used to be listed: its attempts tailored and were reviewed, then always parked
+// because no submit path drives them (atsapply has no schema fetcher for it). Each one spent
+// a tailoring turn and, until the worker gave the allowance back on a park, a daily auto-apply
+// unit, on an attempt that could never end in a submission. Re-add a provider here only as a
+// product decision made on purpose, never one to drift into.
+var queueableUnadvertised = map[string]bool{}
 
 // Queueable reports whether auto-apply may queue an attempt against a posting from source:
 // every provider the auto_apply_available facet advertises, plus queueableUnadvertised.
@@ -312,6 +312,13 @@ func firstEligibilityBlocker(blockers []hardconstraint.Blocker) (hardconstraint.
 	return hardconstraint.Blocker{}, false
 }
 
+// AllowanceRef is the plan-ledger reference one posting's auto-apply charge is recorded
+// under. Every path that charges or gives back that charge (Start, a retry, a decline, a
+// cancel, the worker's terminal outcomes) must name the same reference, so it lives here.
+func AllowanceRef(jobID int64) string {
+	return "job:" + strconv.FormatInt(jobID, 10)
+}
+
 // charge spends one unit of the caller's daily auto-apply allowance for this posting. A spent
 // allowance comes back as *AllowanceRefusal.
 //
@@ -325,8 +332,7 @@ func (e *Enqueuer) charge(ctx context.Context, userID, jobID int64) error {
 		return &Refusal{Reason: RefusalNoPlanMeter}
 	}
 
-	ref := "job:" + strconv.FormatInt(jobID, 10)
-	d, err := e.Plans.Consume(ctx, userID, plan.FeatureAutoApply, ref)
+	d, err := e.Plans.Consume(ctx, userID, plan.FeatureAutoApply, AllowanceRef(jobID))
 	switch {
 	case err == nil:
 		return nil

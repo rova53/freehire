@@ -256,6 +256,9 @@ func TestJobAutoApplyRetryAndCancelRoutes(t *testing.T) {
 	_, h, mw := newAutoApplyTailorAppFull(pool, iss, &turnModel{}, plan.DefaultConfig(), "")
 	queries := db.New(pool)
 	userID, cookie := autoApplyTailorUser(t, pool, iss, "routes@example.test")
+	// Retrying a stopped attempt charges the day's unit again (a park gave it back), so only a
+	// paid plan may do it.
+	makePro(t, pool, userID)
 	jobID := insertAutoApplyJob(t, pool, "routes-job")
 	queueID := insertAutoApplyQueueRow(t, pool, userID, jobID)
 
@@ -283,8 +286,23 @@ func TestJobAutoApplyRetryAndCancelRoutes(t *testing.T) {
 	if got := do(http.MethodPost, "/api/v1/jobs/routes-job/auto-apply/retry"); got != fiber.StatusOK {
 		t.Fatalf("retry of a blocked attempt = %d, want 200", got)
 	}
+	autoApplyCharges := func() int {
+		var n int
+		if err := pool.QueryRow(context.Background(),
+			`SELECT count(*) FROM usage_ledger WHERE user_id = $1 AND kind = 'consume' AND feature = 'auto-apply'`, userID).Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	if got := autoApplyCharges(); got != 1 {
+		t.Fatalf("auto-apply charges after retrying a stopped attempt = %d, want 1", got)
+	}
 	if got := do(http.MethodDelete, "/api/v1/jobs/routes-job/auto-apply"); got != fiber.StatusOK {
 		t.Fatalf("cancel = %d, want 200", got)
+	}
+	// Nothing was sent, so the withdrawal gives the unit back.
+	if got := autoApplyCharges(); got != 0 {
+		t.Fatalf("auto-apply charges after cancelling = %d, want 0", got)
 	}
 	if got := do(http.MethodDelete, "/api/v1/jobs/routes-job/auto-apply"); got != fiber.StatusNotFound {
 		t.Fatalf("cancel with no attempt = %d, want 404", got)

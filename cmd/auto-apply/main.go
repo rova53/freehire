@@ -161,6 +161,14 @@ func run() int {
 		Concurrency:  acfg.Concurrency,
 		MaxPerRun:    acfg.MaxPerRun,
 		CallTimeout:  acfg.CallTimeout,
+
+		// The candidate pays for a submission, not an attempt: a park or a terminal failure gives
+		// the day's unit back (the same plan store and reference Enqueuer.Start charged).
+		ReleaseAllowance: func(ctx context.Context, userID, jobID int64) {
+			if err := entitlement.Release(ctx, userID, plan.FeatureAutoApply, autoapply.AllowanceRef(jobID)); err != nil {
+				log.Printf("auto-apply: releasing the allowance of user %d for job %d: %v", userID, jobID, err)
+			}
+		},
 	})
 	if err != nil {
 		log.Printf("auto-apply: %v", err)
