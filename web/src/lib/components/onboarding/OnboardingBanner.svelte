@@ -16,9 +16,9 @@
 
 <div
   data-onboarding-banner
-  class="mb-3 flex items-center gap-3 rounded-xl border border-border bg-card p-3 pl-4 sm:pl-4"
+  class="mb-4 flex items-center gap-3 rounded-xl border border-border bg-card p-3 pl-4 shadow-sm"
 >
-  <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand-strong">
+  <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground">
     <Target class="size-4.5" />
   </div>
   <div class="min-w-0 flex-1">

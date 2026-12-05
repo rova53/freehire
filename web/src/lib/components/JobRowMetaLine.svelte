@@ -36,7 +36,9 @@
       ]}
       aria-hidden="true">·</span
     >{/if}
-  <span class="min-w-0 text-xs font-medium text-muted-foreground">
+  <!-- On a phone it takes the room beside the badge instead of wrapping under it, so a lone
+       "New ·" is never stranded on a line of its own. -->
+  <span class="min-w-0 text-xs font-medium text-muted-foreground max-sm:min-w-40 max-sm:flex-1 max-sm:basis-0">
     <!-- The rail's viewed mark, for the employer's page where the rail is not drawn. -->
     {#if hideCompany && isViewed}<Check
         class="mr-1 inline size-3.5 align-text-bottom"
@@ -55,7 +57,7 @@
     <!-- The pay leads into the same line, in ink, rather than standing alone in bold at
        the card's foot, where cards with and without it ended at different heights. -->
     {#if salary}
-      <span class="inline-block whitespace-nowrap font-semibold tabular-nums text-foreground">{salary}</span>
+      <span class="inline-block whitespace-nowrap text-sm font-bold tabular-nums text-foreground">{salary}</span>
     {/if}
   </span>
 {/if}

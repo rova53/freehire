@@ -38,20 +38,20 @@
 
 {#if shown}
   <div data-cli-banner class="border-b border-border bg-secondary/40">
-    <div class="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-2 text-sm">
+    <div class="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-2.5 text-sm">
       <!-- Wraps to a second line on a phone rather than truncating the one sentence that
            says what the strip is for. The agents' marks follow the sentence that names
            them; their names live in the image's label, so the sentence can stay short.
            The marks are a flex item of their own, not inline text: inside a line-clamped
            paragraph the overflow clip cut the bottom off the stack whenever it wrapped. -->
-      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug text-muted-foreground">
-        <span class="font-medium text-foreground">Search jobs inside your AI agent.</span>
+      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 leading-snug text-muted-foreground">
+        <span class="text-balance font-medium text-foreground">Search jobs inside your AI agent.</span>
         <img
           src="/brands/agent-logos.svg"
           alt="Claude, ChatGPT, Claude Code, Codex, Gemini, Cursor and Grok"
           width="213"
           height="53"
-          class="-my-1 h-8 w-auto shrink-0"
+          class="-my-1 h-7 w-auto shrink-0 sm:h-8"
         />
         <span class="hidden md:inline">Connect over MCP — free with a freehire account.</span>
       </div>
