@@ -85,7 +85,7 @@ func TestQueueable_IsExactlyTheFacet(t *testing.T) {
 	for source, want := range map[string]bool{
 		"greenhouse": true, "lever": true, "ashby": true, "workable": true,
 		// Recruitee has no submit path: queueing it only ever parked.
-		"recruitee": false,
+		"recruitee":       false,
 		"smartrecruiters": false, "workday": false, "": false,
 	} {
 		if got := Queueable(source); got != want {
