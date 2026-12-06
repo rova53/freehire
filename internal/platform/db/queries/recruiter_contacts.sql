@@ -1,6 +1,8 @@
 -- name: GetJobRecruiterDomain :one
--- A job's id and its company's site host ('' when the company has no site on record).
-SELECT j.id, COALESCE(company_site_host(c.company_info), '')::text AS domain
+-- A job's id, its company's site host ('' when the company has no site on record) and the
+-- company's name, which the finder resolves to a domain when no site is on record.
+SELECT j.id, COALESCE(company_site_host(c.company_info), '')::text AS domain,
+       COALESCE(NULLIF(c.name, ''), j.company, '')::text AS company
 FROM jobs j
 LEFT JOIN companies c ON c.slug = j.company_slug
 WHERE j.public_slug = $1;

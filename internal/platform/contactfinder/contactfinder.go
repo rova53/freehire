@@ -50,12 +50,18 @@ func FromEnv() *Client {
 }
 
 // Find returns up to three recruiter contacts at domain, [] when nothing usable is known.
+// company is the employer's name, sent only when domain is empty: the service then resolves the
+// name to a domain itself, and answers [] when it cannot tell which company is meant.
 // userRef is recorded by the service so a person can learn to whom their address was shown.
-func (c *Client) Find(ctx context.Context, domain, userRef string) ([]Contact, error) {
+func (c *Client) Find(ctx context.Context, domain, company, userRef string) ([]Contact, error) {
 	var out struct {
 		Contacts []Contact `json:"contacts"`
 	}
-	if err := c.post(ctx, "/v1/find", map[string]string{"domain": domain, "user_ref": userRef}, &out); err != nil {
+	in := map[string]string{"domain": domain, "user_ref": userRef}
+	if domain == "" {
+		in["company"] = company
+	}
+	if err := c.post(ctx, "/v1/find", in, &out); err != nil {
 		return nil, err
 	}
 	if out.Contacts == nil {

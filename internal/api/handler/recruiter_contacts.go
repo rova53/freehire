@@ -52,7 +52,9 @@ func (h *recruiterContactHandlers) FindRecruiterContacts(ctx context.Context, pa
 	if err != nil {
 		return nil, err // pgx.ErrNoRows → 404
 	}
-	if job.Domain == "" {
+	// No site on record: the finder resolves the company's name instead. Only a job with
+	// neither has nothing to look up.
+	if job.Domain == "" && job.Company == "" {
 		return nil, fiber.NewError(fiber.StatusUnprocessableEntity, "this company has no website on record")
 	}
 
@@ -71,7 +73,7 @@ func (h *recruiterContactHandlers) FindRecruiterContacts(ctx context.Context, pa
 	// shortcut: the same user sending twice at once shares one charge; if one request fails
 	// after the other served contacts, the release makes that view free and a reopen pays
 	// again. A per-user/job lock if double sends turn out common.
-	contacts, err := h.contacts(ctx, job.ID, job.Domain, userID)
+	contacts, err := h.contacts(ctx, job.ID, job.Domain, job.Company, userID)
 	if (err != nil || len(contacts) == 0) && d.Charge > 0 {
 		h.release(userID, ref)
 	}
@@ -95,7 +97,7 @@ func (h *recruiterContactHandlers) FindRecruiterContacts(ctx context.Context, pa
 
 // contacts serves the job's cached contacts while fresh (an empty answer stays fresh for less,
 // since a company's recruiters may appear), otherwise looks them up and caches the answer.
-func (h *recruiterContactHandlers) contacts(ctx context.Context, jobID int64, domain string, userID int64) ([]contactfinder.Contact, error) {
+func (h *recruiterContactHandlers) contacts(ctx context.Context, jobID int64, domain, company string, userID int64) ([]contactfinder.Contact, error) {
 	row, err := h.queries.GetJobRecruiterContacts(ctx, jobID)
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
@@ -113,7 +115,7 @@ func (h *recruiterContactHandlers) contacts(ctx context.Context, jobID int64, do
 	}
 
 	// shortcut: two first viewers at once both look up; a per-job lock if lookups get costly.
-	found, err := h.finder.Find(ctx, domain, strconv.FormatInt(userID, 10))
+	found, err := h.finder.Find(ctx, domain, company, strconv.FormatInt(userID, 10))
 	if err != nil {
 		return nil, err
 	}
