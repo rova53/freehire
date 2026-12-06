@@ -54,6 +54,11 @@ backfills, and `internal/ai/enrich`, `matchanalysis`, `resumeextract`, `atscheck
   reports it only as `unexpected status code: 400: <provider text>`, and a bare 400 is also what a
   malformed request (our bug) gets, so the mark keys on the filter's own wording, not the status.
   Callers decide what a refusal means; enrichment counts it as the posting's fault.
+- **A replayed tool call to Gemini carries a thought signature** (signature.go). Gemini's
+  thinking models reject with a 400 any later turn whose tool call lacks the signature its reply
+  carried, and langchaingo drops that member when it reads the reply. The transport writes
+  Google's documented placeholder onto each unsigned call, on `generativelanguage.googleapis.com`
+  only; a call that kept its real signature is left alone.
 - **Background work never re-credentials.** Only calls made FOR a signed-in user go through
   `As`; enrichment, Telegram, and embeddings keep the service credential. See
   internal/ai/llmkey/AGENTS.md for the credential-resolution side (lazy minting, feature tags,

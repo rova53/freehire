@@ -133,8 +133,9 @@ func (c *Client) transport() http.RoundTripper {
 	}
 	// Unconditional: reasoning is decided per call, so installing it only on tagged clients
 	// would make WithReasoning silently do nothing elsewhere. Outside the attribution stamp so
-	// a credential retry re-sends the already rewritten body.
-	return &reasoningInjector{next: next}
+	// a credential retry re-sends the already rewritten body. The signature injector is just as
+	// unconditional; it acts on Gemini's endpoint alone.
+	return &thoughtSignatureInjector{next: &reasoningInjector{next: next}}
 }
 
 // attribution stamps the feature tags onto an outgoing call and rescues one whose credential
