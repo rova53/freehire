@@ -42,22 +42,25 @@ func (q *Queries) GetJobRecruiterContacts(ctx context.Context, jobID int64) (Get
 }
 
 const getJobRecruiterDomain = `-- name: GetJobRecruiterDomain :one
-SELECT j.id, COALESCE(company_site_host(c.company_info), '')::text AS domain
+SELECT j.id, COALESCE(company_site_host(c.company_info), '')::text AS domain,
+       COALESCE(NULLIF(c.name, ''), j.company, '')::text AS company
 FROM jobs j
 LEFT JOIN companies c ON c.slug = j.company_slug
 WHERE j.public_slug = $1
 `
 
 type GetJobRecruiterDomainRow struct {
-	ID     int64  `json:"id"`
-	Domain string `json:"domain"`
+	ID      int64  `json:"id"`
+	Domain  string `json:"domain"`
+	Company string `json:"company"`
 }
 
-// A job's id and its company's site host (” when the company has no site on record).
+// A job's id, its company's site host (” when the company has no site on record) and the
+// company's name, which the finder resolves to a domain when no site is on record.
 func (q *Queries) GetJobRecruiterDomain(ctx context.Context, publicSlug string) (GetJobRecruiterDomainRow, error) {
 	row := q.db.QueryRow(ctx, getJobRecruiterDomain, publicSlug)
 	var i GetJobRecruiterDomainRow
-	err := row.Scan(&i.ID, &i.Domain)
+	err := row.Scan(&i.ID, &i.Domain, &i.Company)
 	return i, err
 }
 

@@ -386,7 +386,8 @@ export interface Job {
   referral_available?: boolean;
   /**
    * RecruiterContactsAvailable is true when recruiter contacts can be looked up for the job:
-   * the feature is configured and its company has a website on record. Detail handler only.
+   * the feature is configured and its company has a website or a name on record. Detail
+   * handler only.
    */
   recruiter_contacts_available?: boolean;
   /**

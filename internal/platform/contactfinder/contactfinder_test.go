@@ -34,15 +34,36 @@ func TestFind(t *testing.T) {
 		}
 		return http.StatusOK, `{"contacts":[{"name":"Anna","title":"Recruiter","email":"anna@acme.com","confidence":"high"}]}`
 	})
-	got, err := c.Find(context.Background(), "acme.com", "42")
+	got, err := c.Find(context.Background(), "acme.com", "Acme", "42")
 	if err != nil || len(got) != 1 || got[0].Email != "anna@acme.com" || got[0].Confidence != "high" {
 		t.Fatalf("got %+v, %v", got, err)
 	}
 }
 
+// The name rides along only when there is no domain: with one, the domain is the whole question.
+func TestFindSendsTheCompanyOnlyWithoutADomain(t *testing.T) {
+	var bodies []map[string]any
+	c := fake(t, func(_ string, body map[string]any) (int, string) {
+		bodies = append(bodies, body)
+		return http.StatusOK, `{"contacts":[]}`
+	})
+	if _, err := c.Find(context.Background(), "acme.com", "Acme", "1"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Find(context.Background(), "", "Acme", "1"); err != nil {
+		t.Fatal(err)
+	}
+	if _, has := bodies[0]["company"]; has {
+		t.Errorf("with a domain: body %v carries the company", bodies[0])
+	}
+	if bodies[1]["domain"] != "" || bodies[1]["company"] != "Acme" {
+		t.Errorf("without a domain: body %v, want the company's name", bodies[1])
+	}
+}
+
 func TestFindEmptyIsNotNil(t *testing.T) {
 	c := fake(t, func(string, map[string]any) (int, string) { return http.StatusOK, `{"contacts":[]}` })
-	got, err := c.Find(context.Background(), "acme.com", "1")
+	got, err := c.Find(context.Background(), "acme.com", "", "1")
 	if err != nil || got == nil || len(got) != 0 {
 		t.Fatalf("got %#v, %v", got, err)
 	}
@@ -55,7 +76,7 @@ func TestFailuresAreUnavailable(t *testing.T) {
 		"bad token": New(fake(t, nil).url, "wrong"),
 		"down":      New("http://127.0.0.1:1", "tok"),
 	} {
-		if _, err := c.Find(context.Background(), "acme.com", "1"); !errors.Is(err, ErrUnavailable) {
+		if _, err := c.Find(context.Background(), "acme.com", "", "1"); !errors.Is(err, ErrUnavailable) {
 			t.Errorf("%s: err = %v, want ErrUnavailable", name, err)
 		}
 	}

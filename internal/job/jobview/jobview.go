@@ -179,7 +179,8 @@ type Job struct {
 	// Attached only by the detail handler; list rows leave it false.
 	ReferralAvailable bool `json:"referral_available,omitempty"`
 	// RecruiterContactsAvailable is true when recruiter contacts can be looked up for the job:
-	// the feature is configured and its company has a website on record. Detail handler only.
+	// the feature is configured and its company has a website or a name on record. Detail
+	// handler only.
 	RecruiterContactsAvailable bool `json:"recruiter_contacts_available,omitempty"`
 	// AutoApplyStatus is the caller's own auto-apply status for this job: "queued", "failed"
 	// or "declined" (see autoapply.EntryStatus), nil for no attempt or

@@ -29,6 +29,7 @@ type fakeFinder struct {
 	finds      atomic.Int32
 	checks     atomic.Int32
 	checkRef   atomic.Value // user_ref of the last /v1/check
+	findBody   atomic.Value // the last /v1/find body, as a map[string]string
 }
 
 func (f *fakeFinder) client(t *testing.T) *contactfinder.Client {
@@ -37,6 +38,9 @@ func (f *fakeFinder) client(t *testing.T) *contactfinder.Client {
 		switch r.URL.Path {
 		case "/v1/find":
 			f.finds.Add(1)
+			body := map[string]string{}
+			_ = json.NewDecoder(r.Body).Decode(&body)
+			f.findBody.Store(body)
 			if f.status != 0 {
 				w.WriteHeader(f.status)
 				return
@@ -70,7 +74,8 @@ type contactsFixture struct {
 }
 
 // newContactsFixture seeds two pro users, a company with a website and jobs at it ("job-a",
-// "job-b") plus one at a company with none ("no-site"). Pro's ceiling is proCeiling a day.
+// "job-b"), one at a named company with no website ("no-site") and one with neither a company
+// nor a company name ("anonymous"). Pro's ceiling is proCeiling a day.
 func newContactsFixture(t *testing.T, finder *contactfinder.Client, proCeiling int) contactsFixture {
 	t.Helper()
 	ctx := context.Background()
@@ -88,11 +93,14 @@ func newContactsFixture(t *testing.T, finder *contactfinder.Client, proCeiling i
 	}
 	for slug, company := range map[string]string{"job-a": "acme", "job-b": "acme", "no-site": "nosite"} {
 		id := seedJobSlug(t, pool, slug)
-		if _, err := pool.Exec(ctx, `UPDATE jobs SET company_slug = $2 WHERE id = $1`, id, company); err != nil {
+		// A posting carries its employer's name as written, beside the company slug.
+		if _, err := pool.Exec(ctx, `UPDATE jobs SET company_slug = $2,
+			company = (SELECT name FROM companies WHERE slug = $2) WHERE id = $1`, id, company); err != nil {
 			t.Fatal(err)
 		}
 		fx.jobIDs[slug] = id
 	}
+	fx.jobIDs["anonymous"] = seedJobSlug(t, pool, "anonymous")
 
 	queries := db.New(pool)
 	fx.plans = plan.NewStore(queries, pool, plan.DefaultConfig().WithProCeiling(plan.FeatureRecruiterContact, proCeiling))
@@ -236,11 +244,24 @@ func TestRecruiterContacts_StaleCacheIsLookedUpAgain(t *testing.T) {
 	}
 }
 
-func TestRecruiterContacts_NoWebsiteAndFeatureOff(t *testing.T) {
-	fx := newContactsFixture(t, (&fakeFinder{contacts: `[]`, suppressed: `[]`}).client(t), 5)
-	if status, _ := fx.post(t, fx.alice, "no-site"); status != fiber.StatusUnprocessableEntity {
-		t.Errorf("no website: %d, want 422", status)
+// A company with no website is looked up by its name; a job with neither has nothing to send.
+func TestRecruiterContacts_NoWebsiteSendsTheNameAndFeatureOff(t *testing.T) {
+	finder := &fakeFinder{contacts: twoRecruiters, suppressed: `[]`}
+	fx := newContactsFixture(t, finder.client(t), 5)
+	if status, got := fx.post(t, fx.alice, "no-site"); status != fiber.StatusOK || len(got) != 2 {
+		t.Fatalf("no website, named company: %d %+v, want the contacts", status, got)
 	}
+	if body, _ := finder.findBody.Load().(map[string]string); body["domain"] != "" || body["company"] != "No Site" {
+		t.Errorf("find body = %v, want an empty domain and the company's name", body)
+	}
+	if status, _ := fx.post(t, fx.alice, "anonymous"); status != fiber.StatusUnprocessableEntity {
+		t.Errorf("no website, no name: %d, want 422", status)
+	}
+	if n := fx.used(t, fx.alice); n != 1 {
+		t.Errorf("used = %d, want only the named lookup charged", n)
+	}
+
+	fx = newContactsFixture(t, (&fakeFinder{contacts: `[]`, suppressed: `[]`}).client(t), 5)
 	if status, _ := fx.post(t, fx.alice, "no-such-job"); status != fiber.StatusNotFound {
 		t.Errorf("unknown job: %d, want 404", status)
 	}
@@ -254,7 +275,8 @@ func TestRecruiterContacts_NoWebsiteAndFeatureOff(t *testing.T) {
 	}
 }
 
-// The job page offers the lookup only where it can run: feature on and a company website.
+// The job page offers the lookup only where it can run: feature on and a company website or
+// a company name.
 func TestRecruiterContacts_JobDetailSaysWhereALookupCanRun(t *testing.T) {
 	fx := newContactsFixture(t, nil, 5)
 	available := func(configured bool, slug string) bool {
@@ -279,8 +301,11 @@ func TestRecruiterContacts_JobDetailSaysWhereALookupCanRun(t *testing.T) {
 	if !available(true, "job-a") {
 		t.Error("configured, company with a website: want available")
 	}
-	if available(true, "no-site") {
-		t.Error("company without a website: want unavailable")
+	if !available(true, "no-site") {
+		t.Error("named company without a website: want available")
+	}
+	if available(true, "anonymous") {
+		t.Error("no website and no company name: want unavailable")
 	}
 	if available(false, "job-a") {
 		t.Error("feature off: want unavailable")
